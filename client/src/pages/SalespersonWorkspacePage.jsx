@@ -210,7 +210,7 @@ export default function SalespersonWorkspacePage() {
         ) : (
           <>
             {/* Workspace Section Selector Tabs (Scrollable on small mobile screens) */}
-            <div className="flex overflow-x-auto border-b border-slate-200 text-xs font-bold no-scrollbar space-x-1">
+            <div className="flex overflow-x-auto border-b border-slate-200 text-xs font-bold no-scrollbar space-x-1 pb-px -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth overscroll-x-contain">
               {[
                 { id: 'summary', label: "Today's Summary", badge: null },
                 { id: 'overdue', label: 'Overdue Follow-ups', badge: data.followUps.totals.overdue || 0, color: 'text-rose-600 bg-rose-50' },
@@ -225,7 +225,7 @@ export default function SalespersonWorkspacePage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveSection(tab.id)}
-                  className={`touch-target flex items-center gap-1.5 whitespace-nowrap px-3.5 py-3 border-b-2 font-bold transition ${activeSection === tab.id
+                  className={`touch-target shrink-0 flex items-center gap-1.5 whitespace-nowrap px-3.5 py-3 border-b-2 font-bold transition ${activeSection === tab.id
                     ? 'border-brand-teal text-brand-navy'
                     : 'border-transparent text-slate-500 hover:text-slate-800'
                     }`}
