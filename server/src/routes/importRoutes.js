@@ -5,11 +5,10 @@ import { commitImportController, getImportController, inspectImportController, l
 
 const router = Router();
 const uploadRateLimit = createRateLimit({ windowMs: 60_000, max: 10, message: 'Too many import uploads. Try again shortly.' });
-router.use(requireAuth, requireRoles('admin'));
-router.get('/imports/leads', listImportsController);
-router.post('/imports/leads/inspect', uploadRateLimit, inspectImportController);
-router.post('/imports/leads', uploadRateLimit, stageImportController);
-router.get('/imports/leads/:batchId/rejected.csv', rejectedRowsController);
-router.get('/imports/leads/:batchId', getImportController);
-router.post('/imports/leads/:batchId/commit', commitImportController);
+router.get('/imports/leads', requireAuth, requireRoles('admin'), listImportsController);
+router.post('/imports/leads/inspect', requireAuth, requireRoles('admin'), uploadRateLimit, inspectImportController);
+router.post('/imports/leads', requireAuth, requireRoles('admin'), uploadRateLimit, stageImportController);
+router.get('/imports/leads/:batchId/rejected.csv', requireAuth, requireRoles('admin'), rejectedRowsController);
+router.get('/imports/leads/:batchId', requireAuth, requireRoles('admin'), getImportController);
+router.post('/imports/leads/:batchId/commit', requireAuth, requireRoles('admin'), commitImportController);
 export default router;

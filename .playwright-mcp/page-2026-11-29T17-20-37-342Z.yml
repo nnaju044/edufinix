@@ -1,0 +1,116 @@
+- generic [ref=f1e4]:
+  - complementary [ref=f1e5]:
+    - generic [ref=f1e6]:
+      - generic [ref=f1e7]:
+        - generic [ref=f1e8]:
+          - generic [ref=f1e9]:
+            - img "EduFinix Academy" [ref=f1e11]
+            - generic [ref=f1e12]: Admin Control
+          - button "Collapse sidebar" [ref=f1e13] [cursor=pointer]
+        - navigation [ref=f1e16]:
+          - link "Analytics & Overview" [ref=f1e17] [cursor=pointer]:
+            - /url: /dashboard
+          - link "All Leads" [ref=f1e21] [cursor=pointer]:
+            - /url: /leads
+          - link "Import Leads" [ref=f1e25] [cursor=pointer]:
+            - /url: /imports/leads
+          - link "Staff Management" [ref=f1e29] [cursor=pointer]:
+            - /url: /staff
+      - generic [ref=f1e33]:
+        - generic [ref=f1e34]:
+          - generic [ref=f1e35]: C
+          - generic [ref=f1e36]:
+            - paragraph [ref=f1e37]: CRM Administrator
+            - paragraph [ref=f1e38]: admin
+        - button "Sign out" [ref=f1e39] [cursor=pointer]
+  - generic [ref=f1e43]:
+    - banner [ref=f1e44]:
+      - button "Back" [ref=f1e211] [cursor=pointer]
+      - generic [ref=f1e45]: Admin Portal
+    - generic [ref=f1e215]:
+      - generic [ref=f1e216]:
+        - generic [ref=f1e217]:
+          - heading "Staff Accounts" [level=1] [ref=f1e218]
+          - paragraph [ref=f1e219]: Manage sales representatives and administrative accounts with RBAC controls.
+        - button "+ Add Staff Member" [ref=f1e220] [cursor=pointer]
+      - generic [ref=f1e222]:
+        - textbox "Search staff by name, email, or phone…" [ref=f1e224]
+        - generic [ref=f1e225]:
+          - combobox [ref=f1e226]:
+            - option "All Roles" [selected]
+            - option "Sales Staff"
+            - option "Admin"
+          - combobox [ref=f1e227]:
+            - option "All Statuses" [selected]
+            - option "Active Only"
+            - option "Inactive Only"
+          - button "Refresh" [ref=f1e228] [cursor=pointer]
+      - table [ref=f1e231]:
+        - rowgroup [ref=f1e232]:
+          - row [ref=f1e233]:
+            - columnheader "Staff Member" [ref=f1e234]
+            - columnheader "Contact" [ref=f1e235]
+            - columnheader "Role" [ref=f1e236]
+            - columnheader "Status" [ref=f1e237]
+            - columnheader "Last Login" [ref=f1e238]
+            - columnheader "Actions" [ref=f1e239]
+        - rowgroup [ref=f1e240]:
+          - row [ref=f1e241]:
+            - 'cell "Najeeb ID: 586052" [ref=f1e242]':
+              - generic [ref=f1e243]: Najeeb
+              - generic [ref=f1e244]: "ID: 586052"
+            - cell "najeebfortech@gmail.com +919074597300" [ref=f1e245]:
+              - generic [ref=f1e246]: najeebfortech@gmail.com
+              - generic [ref=f1e247]: "+919074597300"
+            - cell "salesperson" [ref=f1e248]
+            - cell "Active" [ref=f1e250]
+            - cell "29 Nov 2026, 10:15 pm" [ref=f1e252]
+            - cell [ref=f1e253]:
+              - generic [ref=f1e254]:
+                - button "Assign Leads" [ref=f1e255] [cursor=pointer]
+                - button "Edit" [ref=f1e256] [cursor=pointer]
+                - button "Reset Password" [ref=f1e257] [cursor=pointer]
+                - button "Deactivate" [ref=f1e258] [cursor=pointer]
+          - row [ref=f1e259]:
+            - 'cell "CRM Administrator ID: 605cf8" [ref=f1e260]':
+              - generic [ref=f1e261]: CRM Administrator
+              - generic [ref=f1e262]: "ID: 605cf8"
+            - cell "salesedufinix@gmail.com —" [ref=f1e263]:
+              - generic [ref=f1e264]: salesedufinix@gmail.com
+              - generic [ref=f1e265]: —
+            - cell "admin" [ref=f1e266]
+            - cell "Active" [ref=f1e268]
+            - cell "29 Nov 2026, 10:49 pm" [ref=f1e270]
+            - cell [ref=f1e271]:
+              - generic [ref=f1e272]:
+                - button "Edit" [ref=f1e273] [cursor=pointer]
+                - button "Reset Password" [ref=f1e274] [cursor=pointer]
+      - generic [ref=f1e276]:
+        - generic [ref=f1e277]:
+          - generic [ref=f1e278]:
+            - heading "Assign Leads to Najeeb" [level=2] [ref=f1e279]
+            - paragraph [ref=f1e280]: Select leads to assign to this staff member using the searchable multi-select dropdown.
+          - button "Close modal" [ref=f1e281] [cursor=pointer]: ✕
+        - status [ref=f1e329]:
+          - generic [ref=f1e330]: ℹ️ No changes to save.
+          - button "Dismiss" [ref=f1e331] [cursor=pointer]
+        - generic [ref=f1e282]:
+          - generic [ref=f1e283]:
+            - generic [ref=f1e284]: Select Leads
+            - generic [ref=f1e285]:
+              - textbox "Search more leads by name, phone, or ID…" [ref=f1e322]: najeeb
+              - button [ref=f1e290] [cursor=pointer]
+          - generic [ref=f1e293]:
+            - generic [ref=f1e294]:
+              - generic [ref=f1e295]: Selected Leads (1)
+              - button "Clear all" [ref=f1e323] [cursor=pointer]
+            - generic [ref=f1e324]:
+              - generic [ref=f1e325]:
+                - generic [ref=f1e326]: najeeb lkd
+                - generic [ref=f1e327]: "+919074597300"
+              - button "Remove najeeb lkd" [ref=f1e328] [cursor=pointer]: ✕
+        - generic [ref=f1e303]:
+          - generic [ref=f1e304]: 1 lead(s) will be assigned to Najeeb
+          - generic [ref=f1e305]:
+            - button "Cancel" [ref=f1e306] [cursor=pointer]
+            - button "Save Assignments" [active] [ref=f1e307] [cursor=pointer]

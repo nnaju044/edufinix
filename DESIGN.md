@@ -50,6 +50,10 @@ The service normalizes international phones, validates each row, flags exact and
 
 Define metric semantics before implementing dashboards: reporting timezone, date field used for each chart, whether counts are current-state or period events, treatment of unassigned leads, reassignment attribution, and conversion cohort/denominator. Store immutable status and assignment events with UTC timestamps. Current lead state alone cannot correctly reconstruct past ownership or period activity. Founder/Admin aggregates are organization-wide; salesperson aggregates are computed with server-enforced self scope.
 
+The salesperson workspace is a personal operational view. It derives the salesperson ID from the authenticated principal and filters all lead/follow-up activity by current ownership. Follow-up buckets use Asia/Kolkata calendar-day boundaries; activity counts use the actor-stamped LeadEvents and distinct lead IDs where the metric describes leads. Contact-related status updates are labeled as status updates, not calls, because the event model does not identify call attempts.
+
+Founder/Admin analytics are served from a dedicated read-only, role-protected endpoint. Current-state lead/follow-up health aggregates exclude archived leads and use current ownership. Period status events use immutable assignment history to attribute each event to the owner at that time; follow-up completion uses the FollowUp owner retained at completion. Date presets/custom dates share Asia/Kolkata half-open boundaries. Metric formulas and archived-event treatment are defined in `API.md`.
+
 ## Configuration and source layout
 
 Use environment-based configuration and validate it at startup. Keep `.env` files out of version control; provide placeholders only. Proposed layout:

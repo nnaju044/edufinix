@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { currentUserController, loginController, logoutController, refreshController } from '../controllers/authController.js';
+import { currentUserController, loginController, logoutController, refreshController, changePasswordController } from '../controllers/authController.js';
 import { requireAuth } from '../middleware/auth.js';
 import { createRateLimit } from '../middleware/rateLimit.js';
 
@@ -8,5 +8,6 @@ const authRateLimit = createRateLimit({ windowMs: 60_000, max: 10, message: 'Too
 router.post('/login', authRateLimit, loginController);
 router.post('/refresh', authRateLimit, refreshController);
 router.post('/logout', logoutController);
+router.post('/change-password', requireAuth, authRateLimit, changePasswordController);
 router.get('/me', requireAuth, currentUserController);
 export default router;

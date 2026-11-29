@@ -1,0 +1,90 @@
+- main [ref=f4e25]:
+  - generic [ref=f4e26]:
+    - generic [ref=f4e27]:
+      - generic [ref=f4e28]:
+        - img "EduFinix Academy" [ref=f4e30]
+        - generic [ref=f4e31]:
+          - paragraph [ref=f4e32]: Staff Workspace
+          - paragraph [ref=f4e33]: Hello, Najeeb
+      - generic [ref=f4e34]:
+        - button "Refresh" [ref=f4e35] [cursor=pointer]
+        - button "Sign out" [ref=f4e38] [cursor=pointer]
+    - generic [ref=f4e39]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f4e40]:
+    - generic [ref=f4e41]:
+      - button "Today's Summary" [ref=f4e42] [cursor=pointer]
+      - button "Overdue Follow-ups" [ref=f4e44] [cursor=pointer]
+      - button "Due Today" [ref=f4e46] [cursor=pointer]
+      - button "Upcoming" [ref=f4e48] [cursor=pointer]
+      - button "Office Visits" [ref=f4e50] [cursor=pointer]
+      - button "Awaiting Advance" [ref=f4e52] [cursor=pointer]
+      - button "Needs Attention" [ref=f4e54] [cursor=pointer]
+      - button "Recently Updated 1" [ref=f4e56] [cursor=pointer]:
+        - generic [ref=f4e57]: Recently Updated
+        - generic [ref=f4e58]: "1"
+    - generic [ref=f4e101]:
+      - searchbox "Search name, phone, or ID in this section..." [ref=f4e102]
+      - combobox [ref=f4e103]:
+        - option "All Statuses" [selected]
+        - option "New"
+        - option "Assigned"
+        - option "Contacted"
+        - option "Interested"
+        - option "Visit Interested"
+        - option "Follow Scheduled"
+        - option "Not Reached"
+        - option "Not Interested"
+        - option "Closed"
+    - article [ref=f4e106]:
+      - generic [ref=f4e107]:
+        - generic [ref=f4e108]:
+          - generic [ref=f4e109]: Recently Updated
+          - heading "najeeb lkd" [level=3] [ref=f4e110]
+          - paragraph [ref=f4e111]:
+            - generic [ref=f4e112]: EFX-2611-75A0D5EC
+            - generic [ref=f4e113]: •
+            - generic [ref=f4e114]: "Source: demo"
+        - generic [ref=f4e115]: Contacted
+      - generic [ref=f4e117]:
+        - generic [ref=f4e118]: "Phone:"
+        - generic [ref=f4e119]: "+919074597300"
+      - generic [ref=f4e120]:
+        - link "📞 Call" [ref=f4e121] [cursor=pointer]:
+          - /url: tel:%2B919074597300
+          - generic [ref=f4e122]: 📞
+          - generic [ref=f4e123]: Call
+        - button "✏️ Status" [ref=f4e124] [cursor=pointer]:
+          - generic [ref=f4e125]: ✏️
+          - generic [ref=f4e126]: Status
+        - button "📅 Follow-up" [ref=f4e127] [cursor=pointer]:
+          - generic [ref=f4e128]: 📅
+          - generic [ref=f4e129]: Follow-up
+        - button "💰 Advance" [ref=f4e130] [cursor=pointer]:
+          - generic [ref=f4e131]: 💰
+          - generic [ref=f4e132]: Advance
+      - generic [ref=f4e133]:
+        - button "+ Plan Office Visit" [active] [ref=f4e134] [cursor=pointer]
+        - generic [ref=f4e135]: •
+        - button "+ Log Call Attempt" [ref=f4e136] [cursor=pointer]
+      - generic [ref=f4e138]:
+        - generic [ref=f4e139]:
+          - generic [ref=f4e140]:
+            - heading "Schedule Office Visit" [level=3] [ref=f4e141]
+            - paragraph [ref=f4e142]:
+              - text: "Lead:"
+              - strong [ref=f4e143]: najeeb lkd
+          - button "✕" [ref=f4e144] [cursor=pointer]
+        - generic [ref=f4e145]:
+          - generic [ref=f4e146]:
+            - text: 🏢 Plan an in-person meeting at EduFinix Academy office. Status will be marked as
+            - strong [ref=f4e147]: Visit Interested
+            - text: .
+          - generic [ref=f4e148]:
+            - generic [ref=f4e149]: Planned Visit Date & Time (IST) *
+            - textbox [ref=f4e150]
+          - generic [ref=f4e151]:
+            - generic [ref=f4e152]: Feedback / Remarks (Optional)
+            - textbox "e.g. Client interested in offline classroom trading lab demo..." [ref=f4e153]
+          - generic [ref=f4e154]:
+            - button "Cancel" [ref=f4e155] [cursor=pointer]
+            - button "Schedule Office Visit" [ref=f4e156] [cursor=pointer]

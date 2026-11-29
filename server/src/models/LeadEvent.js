@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 export const LEAD_EVENT_TYPES = [
   'LEAD_CREATED', 'LEAD_UPDATED', 'LEAD_ARCHIVED', 'LEAD_ASSIGNED', 'LEAD_REASSIGNED',
   'STATUS_CHANGED', 'NOTE_ADDED', 'FOLLOWUP_CREATED', 'FOLLOWUP_COMPLETED', 'FOLLOWUP_TRANSFERRED',
+  'CALL_ATTEMPTED', 'PAYMENT_RECORDED', 'VISIT_SCHEDULED', 'VISIT_UPDATED',
 ];
 
 const leadEventSchema = new mongoose.Schema({
@@ -16,7 +17,10 @@ const leadEventSchema = new mongoose.Schema({
 }, { timestamps: false, versionKey: false });
 
 leadEventSchema.index({ leadId: 1, timestamp: -1 });
+leadEventSchema.index({ leadId: 1, eventType: 1, timestamp: -1 });
 leadEventSchema.index({ actorId: 1, eventType: 1, timestamp: -1 });
+leadEventSchema.index({ eventType: 1, timestamp: -1 });
+leadEventSchema.index({ eventType: 1, 'newValue.assignedTo': 1, timestamp: -1 });
 for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'deleteOne', 'deleteMany', 'findOneAndDelete']) {
   leadEventSchema.pre(operation, function preventHistoryMutation() {
     throw new Error('Lead events are immutable; append a compensating event instead');

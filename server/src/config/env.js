@@ -24,7 +24,7 @@ export function loadConfig(env = process.env) {
     throw new Error('JWT access and refresh secrets must be different');
   }
 
-  const port = Number(env.PORT || 5000);
+  const port = Number(env.PORT || 9000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be a valid TCP port');
 
   return {
@@ -38,6 +38,7 @@ export function loadConfig(env = process.env) {
     refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN || '7d',
     refreshCookieName: 'edufinix_refresh',
     cookieSecure: (env.NODE_ENV || 'development') === 'production',
+    testMongoUri: env.TEST_MONGODB_URI?.trim() || null,
   };
 }
 

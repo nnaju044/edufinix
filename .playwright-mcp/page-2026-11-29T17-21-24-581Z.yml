@@ -1,0 +1,68 @@
+- main [ref=f3e3]:
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - img "EduFinix Academy" [ref=f3e8]
+        - generic [ref=f3e9]:
+          - paragraph [ref=f3e10]: Staff Workspace
+          - paragraph [ref=f3e11]: Hello, Najeeb
+      - generic [ref=f3e12]:
+        - button "Refresh" [ref=f3e13] [cursor=pointer]
+        - button "Sign out" [ref=f3e16] [cursor=pointer]
+    - generic [ref=f3e17]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f3e18]:
+    - generic [ref=f3e19]:
+      - button "Today's Summary" [ref=f3e20] [cursor=pointer]
+      - button "Overdue Follow-ups" [ref=f3e22] [cursor=pointer]
+      - button "Due Today" [ref=f3e24] [cursor=pointer]
+      - button "Upcoming" [ref=f3e26] [cursor=pointer]
+      - button "Office Visits" [ref=f3e28] [cursor=pointer]
+      - button "Awaiting Advance" [ref=f3e30] [cursor=pointer]
+      - button "Needs Attention 1" [ref=f3e32] [cursor=pointer]:
+        - generic [ref=f3e33]: Needs Attention
+        - generic [ref=f3e34]: "1"
+      - button "Recently Updated 1" [ref=f3e35] [cursor=pointer]:
+        - generic [ref=f3e36]: Recently Updated
+        - generic [ref=f3e37]: "1"
+    - generic [ref=f3e38]:
+      - generic [ref=f3e39]:
+        - heading "Pipeline Snapshot" [level=3] [ref=f3e40]
+        - generic [ref=f3e41]:
+          - article [ref=f3e42]:
+            - paragraph [ref=f3e43]: Assigned Active
+            - paragraph [ref=f3e44]: "1"
+          - article [ref=f3e45]:
+            - paragraph [ref=f3e46]: Due Today
+            - paragraph [ref=f3e47]: "0"
+          - article [ref=f3e48]:
+            - paragraph [ref=f3e49]: Overdue
+            - paragraph [ref=f3e50]: "0"
+          - article [ref=f3e51]:
+            - paragraph [ref=f3e52]: Call Attempts
+            - paragraph [ref=f3e53]: "0"
+            - paragraph [ref=f3e54]: Total calls initiated via phone dialer today
+          - article [ref=f3e55]:
+            - paragraph [ref=f3e56]: Interested / Visit
+            - paragraph [ref=f3e57]: "0"
+          - article [ref=f3e58]:
+            - paragraph [ref=f3e59]: Closed
+            - paragraph [ref=f3e60]: "0"
+      - generic [ref=f3e61]:
+        - heading "Today's Activity & Progress" [level=3] [ref=f3e62]
+        - generic [ref=f3e63]:
+          - article [ref=f3e64]:
+            - paragraph [ref=f3e65]: Follow-ups Done
+            - paragraph [ref=f3e66]: "0"
+          - article [ref=f3e67]:
+            - paragraph [ref=f3e68]: Status Changes
+            - paragraph [ref=f3e69]: "0"
+          - article [ref=f3e70]:
+            - paragraph [ref=f3e71]: Leads Contacted
+            - paragraph [ref=f3e72]: "0"
+            - paragraph [ref=f3e73]: Distinct leads with status update today
+          - article [ref=f3e74]:
+            - paragraph [ref=f3e75]: Conversions Today
+            - paragraph [ref=f3e76]: "0"
+        - generic [ref=f3e77]:
+          - generic [ref=f3e78]: "Follow-ups due today: 0"
+          - button "View Due Today →" [ref=f3e79] [cursor=pointer]

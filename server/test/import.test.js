@@ -47,7 +47,11 @@ test('parses XLSX without evaluating formulas and flags formula cells for review
 test('validates required/optional mappings, custom field keys and assignment strategies', () => {
   const mapping = normalizeMapping(['Full name', 'Mobile', 'Campaign', 'Extra'], { name: 'Full name', phone: 'Mobile', source: 'Campaign', additionalFields: [{ key: 'program', header: 'Extra' }] });
   assert.equal(mapping.program, 'Extra');
-  assert.throws(() => normalizeMapping(['Name', 'Phone'], { name: 'Name', phone: 'Phone', source: 'Missing' }), /Map source to a column/);
+  // Only name and phone are strictly required; missing source defaults safely without error
+  const simpleMapping = normalizeMapping(['Name', 'Phone'], { name: 'Name', phone: 'Phone' });
+  assert.equal(simpleMapping.name, 'Name');
+  assert.equal(simpleMapping.phone, 'Phone');
+  assert.throws(() => normalizeMapping(['Name', 'Phone'], { name: 'Name', phone: 'MissingPhone' }), /Map phone to a column/);
   assert.throws(() => normalizeMapping(['Name', 'Phone', 'Source'], { name: 'Name', phone: 'Phone', source: 'Source', additionalFields: [{ key: '$bad', header: 'Name' }] }), /safe keys/);
   assert.throws(() => normalizeMapping(['Name', 'Phone', 'Source'], { name: 'Name', phone: 'Phone', source: 'Source', additionalFields: [{ key: 'name', header: 'Source' }] }), /safe keys/);
   assert.deepEqual(validateAssignment({ type: 'unassigned', userIds: [] }), { type: 'unassigned', userIds: [] });
@@ -87,7 +91,7 @@ test('stages row validation and duplicate outcomes, and denies non-admin staging
   const batchId = new mongoose.Types.ObjectId(); const rowDocs = [];
   const query = (get) => ({ select() { return this; }, sort() { return this; }, skip() { return this; }, limit(n) { this.n = n; return this; }, lean() { return Promise.resolve(get().slice(0, this.n || Infinity)); } });
   try {
-    ImportBatch.create = async (data) => ({ ...data, _id: batchId, toObject() { return { ...this }; }, async save() {} });
+    ImportBatch.create = async (data) => ({ ...data, _id: batchId, toObject() { return { ...this }; }, async save() { } });
     ImportRow.insertMany = async (docs) => { rowDocs.push(...docs.map((doc) => ({ _id: new mongoose.Types.ObjectId(), ...doc }))); return docs; };
     ImportRow.find = (filter) => query(() => rowDocs.filter((row) => String(row.batchId) === String(filter.batchId)));
     ImportRow.countDocuments = async (filter) => rowDocs.filter((row) => String(row.batchId) === String(filter.batchId)).length;
@@ -119,15 +123,15 @@ test('rolls back partial row writes and safely retries without creating the row 
   };
   const leads = []; const events = []; let failOnce = true;
   const actor = { _id: new mongoose.Types.ObjectId(), role: 'admin' };
-  const batch = { _id: new mongoose.Types.ObjectId(), status: 'COMMITTING', fileName: 'partial.csv', assignmentStrategy: { type: 'unassigned', userIds: [] }, confirmedDuplicateRows: [], importedRows: 0, failedRows: 0, skippedRows: 0, async save() {} };
-  const row = { _id: new mongoose.Types.ObjectId(), batchId: batch._id, rowNumber: 2, rowStatus: 'valid', commitStatus: 'pending', attemptCount: 0, candidate: { name: 'Taylor', phone: '+14155550198', normalizedPhone: '+14155550198', phoneSuffix: '5550198', source: 'Web', priority: 'MEDIUM', customFields: {} }, async save() {} };
+  const batch = { _id: new mongoose.Types.ObjectId(), status: 'COMMITTING', fileName: 'partial.csv', assignmentStrategy: { type: 'unassigned', userIds: [] }, confirmedDuplicateRows: [], importedRows: 0, failedRows: 0, skippedRows: 0, async save() { } };
+  const row = { _id: new mongoose.Types.ObjectId(), batchId: batch._id, rowNumber: 2, rowStatus: 'valid', commitStatus: 'pending', attemptCount: 0, candidate: { name: 'Taylor', phone: '+14155550198', normalizedPhone: '+14155550198', phoneSuffix: '5550198', source: 'Web', priority: 'MEDIUM', customFields: {} }, async save() { } };
   const query = (get) => ({ session() { return this; }, select() { return this; }, limit() { return this; }, lean() { return Promise.resolve(get()); }, then(resolve, reject) { return Promise.resolve(get()).then(resolve, reject); } });
   try {
     mongoose.startSession = async () => ({
       async withTransaction(work) {
         const oldLeads = [...leads]; const oldEvents = [...events]; const oldRow = { ...row }; const oldImported = batch.importedRows;
         try { await work({}); } catch (error) { leads.splice(0, leads.length, ...oldLeads); events.splice(0, events.length, ...oldEvents); Object.assign(row, oldRow); batch.importedRows = oldImported; throw error; }
-      }, async endSession() {},
+      }, async endSession() { },
     });
     ImportRow.findOne = () => query(() => ['pending', 'failed'].includes(row.commitStatus) ? row : null);
     ImportRow.updateOne = async (_filter, update) => { Object.assign(row, update.$set); row.attemptCount += update.$inc?.attemptCount || 0; return { modifiedCount: 1 }; };
@@ -158,7 +162,7 @@ test('rolls back partial row writes and safely retries without creating the row 
 });
 
 test('import history endpoints reject anonymous users and deny Founder access', async () => {
-  process.env.NODE_ENV = 'test'; process.env.PORT = '5000'; process.env.CLIENT_ORIGIN = 'http://localhost:5173';
+  process.env.NODE_ENV = 'test'; process.env.PORT = '9000'; process.env.CLIENT_ORIGIN = 'http://localhost:5174';
   process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/edufinix_test'; process.env.JWT_ACCESS_SECRET = 'c'.repeat(48); process.env.JWT_REFRESH_SECRET = 'd'.repeat(48);
   const [{ createApp }, { config }, { signAccessToken }] = await Promise.all([import('../src/app.js'), import('../src/config/env.js'), import('../src/utils/tokens.js')]);
   const originalFindOne = User.findOne;

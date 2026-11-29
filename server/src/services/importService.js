@@ -22,7 +22,8 @@ function mapCandidate(values, headers, mapping) {
   const fields = mapping.additionalFields || [];
   const customFields = {};
   for (const field of fields) customFields[field.key] = get(field.key).slice(0, 500);
-  return { name: get('name'), phone: get('phone'), email: get('email'), source: get('source'), priority: get('priority').toUpperCase(), customFields };
+  const sourceVal = get('source') || 'Spreadsheet Import';
+  return { name: get('name'), phone: get('phone'), email: get('email'), source: sourceVal, priority: get('priority').toUpperCase(), customFields };
 }
 function validateCandidate(candidate, rowNumber) {
   const issues = [];
@@ -31,11 +32,12 @@ function validateCandidate(candidate, rowNumber) {
   if (!normalizedPhone) issues.push({ field: 'phone', code: 'INVALID_PHONE', message: 'Phone must include a country code and contain 8 to 15 digits' });
   const email = candidate.email ? candidate.email.toLowerCase() : null;
   if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) issues.push({ field: 'email', code: 'INVALID_EMAIL', message: 'Email address is invalid' });
-  const source = nameSource(candidate.source, 120); if (!source) issues.push({ field: 'source', code: 'INVALID_SOURCE', message: 'Source is required (up to 120 characters)' });
+  const source = nameSource(candidate.source, 120) || 'Spreadsheet Import';
   const priority = candidate.priority || 'MEDIUM'; if (!LEAD_PRIORITIES.includes(priority)) issues.push({ field: 'priority', code: 'INVALID_PRIORITY', message: 'Priority must be LOW, MEDIUM, HIGH or URGENT' });
-  const formulaLike = [candidate.name, candidate.email, candidate.source, ...Object.values(candidate.customFields)].some((value) => /^\s*[=+@\-\t\r]/.test(String(value || '')))
+  const customFields = candidate.customFields || {};
+  const formulaLike = [candidate.name, candidate.email, candidate.source, ...Object.values(customFields)].some((value) => /^\s*[=+@\-\t\r]/.test(String(value || '')))
     || /^\s*[=@\-\t\r]/.test(String(candidate.phone || ''))
-    || [candidate.name, candidate.phone, candidate.email, candidate.source, ...Object.values(candidate.customFields)].includes('[FORMULA NOT ALLOWED]');
+    || [candidate.name, candidate.phone, candidate.email, candidate.source, ...Object.values(customFields)].includes('[FORMULA NOT ALLOWED]');
   if (formulaLike) issues.push({ field: 'row', code: 'FORMULA_LIKE_VALUE', message: 'Formula-like values are not accepted; review the cell as plain text' });
   return { rowNumber, candidate: issues.length ? null : { ...candidate, name, phone, normalizedPhone, email, source, priority, phoneSuffix: normalizedPhone.slice(-7) }, issues };
 }
@@ -44,12 +46,12 @@ function normalizeMapping(headers, mapping = {}) {
   const result = {};
   for (const key of allowed) {
     const value = mapping[key];
-    if (key === 'name' || key === 'phone' || key === 'source') {
+    if (key === 'name' || key === 'phone') {
       if (!headers.includes(value)) bad(400, 'INVALID_MAPPING', `Map ${key} to a column header`);
     } else if (value && !headers.includes(value)) bad(400, 'INVALID_MAPPING', `Mapped ${key} header was not found`);
     if (value) result[key] = value;
   }
-  if (!result.name || !result.phone || !result.source) bad(400, 'INVALID_MAPPING', 'Name, phone and source mappings are required');
+  if (!result.name || !result.phone) bad(400, 'INVALID_MAPPING', 'Name and phone mappings are required');
   const fields = mapping.additionalFields || [];
   if (!Array.isArray(fields) || fields.length > 10) bad(400, 'INVALID_MAPPING', 'At most 10 additional fields are supported');
   const usedKeys = new Set();
@@ -188,7 +190,7 @@ export async function importOne(batch, row, actor, rowIndex) {
       const timestamp = new Date();
       const events = [{ leadId: lead._id, actorId: idOf(actor), eventType: 'LEAD_CREATED', previousValue: null, newValue: { leadId: lead.leadId, status: lead.status, importBatchId: batch._id, rowNumber: current.rowNumber }, description: `Lead ${lead.leadId} created from import ${batch.fileName}`, timestamp }];
       if (assignedUser) events.push({ leadId: lead._id, actorId: idOf(actor), eventType: 'LEAD_ASSIGNED', previousValue: null, newValue: { assignedTo: assignedUser._id, importBatchId: batch._id }, description: `Assigned during import to ${assignedUser.name}`, timestamp });
-      await LeadEvent.create(events, { session });
+      await LeadEvent.create(events, { session, ordered: true });
       current.commitStatus = 'imported'; current.leadRef = lead._id; current.attemptCount += 1; current.lastError = null; await current.save({ session });
       currentBatch.importedRows += 1; await currentBatch.save({ session });
     });

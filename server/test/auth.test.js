@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 
 process.env.NODE_ENV = 'production';
-process.env.PORT = '5000';
-process.env.CLIENT_ORIGIN = 'http://localhost:5173';
+process.env.PORT = '9000';
+process.env.CLIENT_ORIGIN = 'http://localhost:5174';
 process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/edufinix_test';
 process.env.JWT_ACCESS_SECRET = 'a'.repeat(48);
 process.env.JWT_REFRESH_SECRET = 'b'.repeat(48);
@@ -23,7 +23,7 @@ test('environment validation requires different strong JWT secrets and a valid p
   assert.throws(() => loadConfig({ ...process.env, JWT_ACCESS_SECRET: 'short' }), /at least 32 characters/);
   assert.throws(() => loadConfig({ ...process.env, JWT_REFRESH_SECRET: process.env.JWT_ACCESS_SECRET }), /must be different/);
   assert.throws(() => loadConfig({ ...process.env, PORT: '99999' }), /valid TCP port/);
-  assert.equal(loadConfig(process.env).port, 5000);
+  assert.equal(loadConfig(process.env).port, 9000);
   assert.equal(loadConfig(process.env).cookieSecure, true);
 });
 
@@ -148,6 +148,21 @@ test('auth HTTP flow: login, access, rotation, logout, current user, denial, and
     const health = await invoke(app, { path: '/api/v1/health' });
     assert.equal(health.status, 200);
     assert.deepEqual(health.body, { status: 'ok' });
+
+    const preflight = await invoke(app, {
+      method: 'OPTIONS',
+      path: '/api/v1/auth/login',
+      headers: {
+        origin: process.env.CLIENT_ORIGIN,
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'content-type,x-edufinix-request',
+      },
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers['access-control-allow-origin'], process.env.CLIENT_ORIGIN);
+    assert.equal(preflight.headers['access-control-allow-credentials'], 'true');
+    assert.match(preflight.headers['access-control-allow-methods'], /POST/);
+    assert.match(preflight.headers['access-control-allow-headers'].toLowerCase(), /x-edufinix-request/);
 
     const unauthenticated = await invoke(app, { path: '/api/v1/auth/me' });
     assert.equal(unauthenticated.status, 401);

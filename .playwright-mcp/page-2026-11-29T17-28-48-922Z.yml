@@ -1,0 +1,86 @@
+- generic [ref=f7e3]:
+  - complementary [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e6]:
+        - generic [ref=f7e7]:
+          - generic [ref=f7e8]:
+            - img "EduFinix Academy" [ref=f7e10]
+            - generic [ref=f7e11]: Admin Control
+          - button "Collapse sidebar" [ref=f7e12] [cursor=pointer]
+        - navigation [ref=f7e15]:
+          - link "Analytics & Overview" [ref=f7e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "All Leads" [ref=f7e20] [cursor=pointer]:
+            - /url: /leads
+          - link "Import Leads" [active] [ref=f7e24] [cursor=pointer]:
+            - /url: /imports/leads
+          - link "Staff Management" [ref=f7e28] [cursor=pointer]:
+            - /url: /staff
+      - generic [ref=f7e32]:
+        - generic [ref=f7e33]:
+          - generic [ref=f7e34]: C
+          - generic [ref=f7e35]:
+            - paragraph [ref=f7e36]: CRM Administrator
+            - paragraph [ref=f7e37]: admin
+        - button "Sign out" [ref=f7e38] [cursor=pointer]
+  - generic [ref=f7e42]:
+    - banner [ref=f7e43]:
+      - button "Back" [ref=f7e210] [cursor=pointer]
+      - generic [ref=f7e44]: Admin Portal
+    - main [ref=f7e214]:
+      - generic [ref=f7e215]:
+        - generic [ref=f7e216]:
+          - link "← Back to Leads" [ref=f7e217] [cursor=pointer]:
+            - /url: /leads
+          - heading "Import leads" [level=1] [ref=f7e218]
+          - paragraph [ref=f7e219]: Upload a spreadsheet, review matches, then commit verified rows.
+        - generic [ref=f7e220]: Admin only
+      - generic [ref=f7e221]:
+        - generic [ref=f7e222]:
+          - generic [ref=f7e223]: 1. Upload
+          - generic [ref=f7e225]: 2. Column Mapping
+          - generic [ref=f7e227]: 3. Preview & Review
+        - generic [ref=f7e229]:
+          - generic [ref=f7e230]:
+            - generic [ref=f7e231]: Choose an Excel or CSV file
+            - button "Choose File" [ref=f7e232] [cursor=pointer]
+          - paragraph [ref=f7e233]:
+            - text: Maximum file size 10 MB and 5,000 data rows. Only
+            - strong [ref=f7e234]: Name
+            - text: and
+            - strong [ref=f7e235]: Phone Number
+            - text: are required.
+          - button "Inspect file" [disabled] [ref=f7e237]
+      - generic [ref=f7e238]:
+        - generic [ref=f7e239]:
+          - generic [ref=f7e240]:
+            - heading "Import history" [level=2] [ref=f7e241]
+            - paragraph [ref=f7e242]: Recent staging and commit results
+          - button "Refresh" [ref=f7e243] [cursor=pointer]
+        - generic [ref=f7e244]: No imports yet. A staged file will appear here.
+      - generic [ref=f7e245]:
+        - generic [ref=f7e246]:
+          - heading "Excel Import Format Only Name & Phone Required" [level=2] [ref=f7e247]:
+            - generic [ref=f7e248]: Excel Import Format
+            - generic [ref=f7e249]: Only Name & Phone Required
+          - paragraph [ref=f7e250]: Use this format to import leads. Only name and phone number are required. Download the sample file, add your leads, and upload it above.
+        - table [ref=f7e252]:
+          - rowgroup [ref=f7e253]:
+            - row [ref=f7e254]:
+              - columnheader "Name" [ref=f7e255]
+              - columnheader "Phone Number" [ref=f7e256]
+          - rowgroup [ref=f7e257]:
+            - row [ref=f7e258]:
+              - cell "Rahul K" [ref=f7e259]
+              - cell "+919876543210" [ref=f7e260]
+            - row [ref=f7e261]:
+              - cell "Anjali M" [ref=f7e262]
+              - cell "+919876543211" [ref=f7e263]
+            - row [ref=f7e264]:
+              - cell "Mohammed R" [ref=f7e265]
+              - cell "+919876543212" [ref=f7e266]
+        - generic [ref=f7e267]:
+          - link "Download Sample Excel (.xlsx)" [ref=f7e268] [cursor=pointer]:
+            - /url: /sample-leads.xlsx
+          - link "Download Sample CSV (.csv)" [ref=f7e271] [cursor=pointer]:
+            - /url: /sample-leads.csv

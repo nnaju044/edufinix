@@ -11,6 +11,7 @@ const followUpSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 followUpSchema.index({ assignedTo: 1, status: 1, scheduledAt: 1 });
+followUpSchema.index({ assignedTo: 1, status: 1, completedAt: 1 });
 followUpSchema.index({ leadId: 1, status: 1, scheduledAt: 1 });
 
 export const FollowUp = mongoose.model('FollowUp', followUpSchema);

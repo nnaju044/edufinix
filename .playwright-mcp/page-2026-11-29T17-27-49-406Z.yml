@@ -1,0 +1,70 @@
+- main [ref=f5e25]:
+  - generic [ref=f5e26]:
+    - generic [ref=f5e27]:
+      - generic [ref=f5e28]:
+        - img "EduFinix Academy" [ref=f5e30]
+        - generic [ref=f5e31]:
+          - paragraph [ref=f5e32]: Staff Workspace
+          - paragraph [ref=f5e33]: Hello, Najeeb
+      - generic [ref=f5e34]:
+        - button "Refresh" [ref=f5e35] [cursor=pointer]
+        - button "Sign out" [ref=f5e38] [cursor=pointer]
+    - generic [ref=f5e39]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f5e40]:
+    - generic [ref=f5e41]:
+      - button "Today's Summary" [active] [ref=f5e42] [cursor=pointer]
+      - button "Overdue Follow-ups" [ref=f5e44] [cursor=pointer]
+      - button "Due Today" [ref=f5e46] [cursor=pointer]
+      - button "Upcoming" [ref=f5e48] [cursor=pointer]
+      - button "Office Visits 1" [ref=f5e50] [cursor=pointer]:
+        - generic [ref=f5e51]: Office Visits
+        - generic [ref=f5e52]: "1"
+      - button "Awaiting Advance 1" [ref=f5e53] [cursor=pointer]:
+        - generic [ref=f5e54]: Awaiting Advance
+        - generic [ref=f5e55]: "1"
+      - button "Needs Attention" [ref=f5e56] [cursor=pointer]
+      - button "Recently Updated 1" [ref=f5e58] [cursor=pointer]:
+        - generic [ref=f5e59]: Recently Updated
+        - generic [ref=f5e60]: "1"
+    - generic [ref=f5e149]:
+      - generic [ref=f5e150]:
+        - heading "Pipeline Snapshot" [level=3] [ref=f5e151]
+        - generic [ref=f5e152]:
+          - article [ref=f5e153]:
+            - paragraph [ref=f5e154]: Assigned Active
+            - paragraph [ref=f5e155]: "1"
+          - article [ref=f5e156]:
+            - paragraph [ref=f5e157]: Due Today
+            - paragraph [ref=f5e158]: "0"
+          - article [ref=f5e159]:
+            - paragraph [ref=f5e160]: Overdue
+            - paragraph [ref=f5e161]: "0"
+          - article [ref=f5e162]:
+            - paragraph [ref=f5e163]: Call Attempts
+            - paragraph [ref=f5e164]: "0"
+            - paragraph [ref=f5e165]: Total calls initiated via phone dialer today
+          - article [ref=f5e166]:
+            - paragraph [ref=f5e167]: Interested / Visit
+            - paragraph [ref=f5e168]: "1"
+          - article [ref=f5e169]:
+            - paragraph [ref=f5e170]: Closed
+            - paragraph [ref=f5e171]: "0"
+      - generic [ref=f5e172]:
+        - heading "Today's Activity & Progress" [level=3] [ref=f5e173]
+        - generic [ref=f5e174]:
+          - article [ref=f5e175]:
+            - paragraph [ref=f5e176]: Follow-ups Done
+            - paragraph [ref=f5e177]: "0"
+          - article [ref=f5e178]:
+            - paragraph [ref=f5e179]: Status Changes
+            - paragraph [ref=f5e180]: "2"
+          - article [ref=f5e181]:
+            - paragraph [ref=f5e182]: Leads Contacted
+            - paragraph [ref=f5e183]: "1"
+            - paragraph [ref=f5e184]: Distinct leads with status update today
+          - article [ref=f5e185]:
+            - paragraph [ref=f5e186]: Conversions Today
+            - paragraph [ref=f5e187]: "0"
+        - generic [ref=f5e188]:
+          - generic [ref=f5e189]: "Follow-ups due today: 0"
+          - button "View Due Today →" [ref=f5e190] [cursor=pointer]

@@ -1,0 +1,21 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic:
+        - img "EduFinix Academy"
+      - paragraph [ref=e6]: EduFinix Academy · Sales Portal
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - heading "Sign in to your workspace" [level=1] [ref=e9]
+        - paragraph [ref=e10]: Access your assigned leads, follow-ups, and performance.
+      - generic [ref=e11]:
+        - text: Email address
+        - textbox "Email address" [ref=e12]:
+          - /placeholder: sales@edufinix.com
+      - generic [ref=e13]:
+        - generic [ref=e14]: Password
+        - generic [ref=e15]:
+          - textbox "Password" [ref=e16]:
+            - /placeholder: ••••••••
+          - button "Show password" [ref=e17] [cursor=pointer]
+      - button "Sign in to CRM" [ref=e21] [cursor=pointer]

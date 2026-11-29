@@ -1,0 +1,89 @@
+- main [ref=f5e25]:
+  - generic [ref=f5e26]:
+    - generic [ref=f5e27]:
+      - generic [ref=f5e28]:
+        - img "EduFinix Academy" [ref=f5e30]
+        - generic [ref=f5e31]:
+          - paragraph [ref=f5e32]: Staff Workspace
+          - paragraph [ref=f5e33]: Hello, Najeeb
+      - generic [ref=f5e34]:
+        - button "Refresh" [ref=f5e35] [cursor=pointer]
+        - button "Sign out" [ref=f5e38] [cursor=pointer]
+    - generic [ref=f5e39]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f5e40]:
+    - generic [ref=f5e41]:
+      - button "Today's Summary" [ref=f5e42] [cursor=pointer]
+      - button "Overdue Follow-ups" [ref=f5e44] [cursor=pointer]
+      - button "Due Today" [ref=f5e46] [cursor=pointer]
+      - button "Upcoming" [ref=f5e48] [cursor=pointer]
+      - button "Office Visits 1" [ref=f5e50] [cursor=pointer]:
+        - generic [ref=f5e51]: Office Visits
+        - generic [ref=f5e52]: "1"
+      - button "Awaiting Advance 1" [ref=f5e53] [cursor=pointer]:
+        - generic [ref=f5e54]: Awaiting Advance
+        - generic [ref=f5e55]: "1"
+      - button "Needs Attention" [ref=f5e56] [cursor=pointer]
+      - button "Recently Updated 1" [ref=f5e58] [cursor=pointer]:
+        - generic [ref=f5e59]: Recently Updated
+        - generic [ref=f5e60]: "1"
+    - generic [ref=f5e103]:
+      - searchbox "Search name, phone, or ID in this section..." [ref=f5e104]
+      - combobox [ref=f5e105]:
+        - option "All Statuses" [selected]
+        - option "New"
+        - option "Assigned"
+        - option "Contacted"
+        - option "Interested"
+        - option "Visit Interested"
+        - option "Follow Scheduled"
+        - option "Not Reached"
+        - option "Not Interested"
+        - option "Closed"
+    - generic [ref=f5e106]:
+      - generic [ref=f5e107]:
+        - text: 💰 High-intent leads marked as
+        - strong [ref=f5e108]: Interested
+        - text: or
+        - strong [ref=f5e109]: Visit Interested
+        - text: . Record an advance payment when the client confirms enrollment to formally close the lead.
+      - generic [ref=f5e111]:
+        - generic [ref=f5e112]:
+          - generic [ref=f5e113]:
+            - heading "najeeb lkd" [level=4] [ref=f5e114]
+            - paragraph [ref=f5e115]: "+919074597300"
+            - paragraph [ref=f5e116]: EFX-2611-75A0D5EC · demo
+          - generic [ref=f5e117]: Visit Interested
+        - generic [ref=f5e118]:
+          - link "Call" [ref=f5e119] [cursor=pointer]:
+            - /url: tel:%2B919074597300
+          - button "Record Advance" [active] [ref=f5e120] [cursor=pointer]
+    - generic [ref=f5e122]:
+      - generic [ref=f5e123]:
+        - generic [ref=f5e124]:
+          - heading "Record Advance Payment" [level=3] [ref=f5e125]
+          - paragraph [ref=f5e126]:
+            - text: "Closing lead:"
+            - strong [ref=f5e127]: najeeb lkd
+        - button "✕" [ref=f5e128] [cursor=pointer]
+      - generic [ref=f5e129]:
+        - generic [ref=f5e130]:
+          - text: ℹ️ In EduFinix CRM, a lead is formally
+          - strong [ref=f5e131]: Closed / Converted
+          - text: only upon recording an advance payment.
+        - generic [ref=f5e132]:
+          - generic [ref=f5e133]: Advance Amount (INR) *
+          - generic [ref=f5e134]:
+            - generic [ref=f5e135]: ₹
+            - spinbutton "e.g. 5000" [ref=f5e136]
+        - generic [ref=f5e137]:
+          - generic [ref=f5e138]: Payment Date *
+          - textbox [ref=f5e139]: 2026-11-29
+        - generic [ref=f5e140]:
+          - generic [ref=f5e141]: "Payment Reference / Receipt # (Optional)"
+          - textbox "e.g. UPI / UTR-98234120 / REC-102" [ref=f5e142]
+        - generic [ref=f5e143]:
+          - generic [ref=f5e144]: Feedback / Remarks (Optional)
+          - textbox "e.g. Paid advance for Pro Trading course batch starting next Monday..." [ref=f5e145]
+        - generic [ref=f5e146]:
+          - button "Cancel" [ref=f5e147] [cursor=pointer]
+          - button "Record Payment & Close Lead" [ref=f5e148] [cursor=pointer]

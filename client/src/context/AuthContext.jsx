@@ -28,6 +28,13 @@ export function AuthProvider({ children }) {
       const data = await authApi.login(credentials);
       setAccessToken(data.accessToken);
       setUser(data.user);
+      return data.user;
+    },
+    async changePassword(passwords) {
+      const data = await authApi.changePassword(passwords);
+      setAccessToken(data.accessToken);
+      setUser(data.user);
+      return data.user;
     },
     async logout() {
       try { await authApi.logout(); } catch { /* Clear local credentials even when the API is unreachable. */ }

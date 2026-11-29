@@ -25,7 +25,7 @@ export default function LeadDetailsPage() {
   const [followUps, setFollowUps] = useState([]);
   const [assignees, setAssignees] = useState([]);
   const [selectedAssignee, setSelectedAssignee] = useState('');
-  const [status, setStatus] = useState('');
+  const [statusRemarks, setStatusRemarks] = useState('');
   const [editing, setEditing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -87,7 +87,15 @@ export default function LeadDetailsPage() {
           <div className="flex flex-wrap gap-2"><select aria-label="Assign salesperson" value={selectedAssignee} onChange={(event) => setSelectedAssignee(event.target.value)} className="min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">Choose a salesperson</option>{assignees.map((person) => <option key={person._id} value={person._id}>{person.name} · {person.email}</option>)}</select><button disabled={!selectedAssignee || saving || String(selectedAssignee) === String(lead.assignedTo?._id || lead.assignedTo || '')} onClick={() => void runAction(() => leadApi.assign(id, selectedAssignee))} className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">Assign / reassign</button></div>
         </Card>}
         {canWorkLead && !lead.isArchived && <Card title="Update status">
-          <div className="flex flex-wrap gap-2"><select aria-label="Lead status" value={status} onChange={(event) => setStatus(event.target.value)} className="min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">{leadStatuses.map((value) => <option key={value} value={value}>{displayStatus(value)}</option>)}</select><button disabled={saving || status === lead.status} onClick={() => void runAction(() => leadApi.changeStatus(id, status))} className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">Save status</button></div>
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
+              <select aria-label="Lead status" value={status} onChange={(event) => setStatus(event.target.value)} className="min-w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">{leadStatuses.map((value) => <option key={value} value={value}>{displayStatus(value)}</option>)}</select>
+              <button disabled={saving || status === lead.status || (user.role === 'salesperson' && !statusRemarks.trim())} onClick={() => void runAction(() => leadApi.changeStatus(id, status, statusRemarks)).then(() => setStatusRemarks(''))} className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-40">Save status</button>
+            </div>
+            {status !== lead.status && (
+              <textarea rows={2} required={user.role === 'salesperson'} value={statusRemarks} onChange={(e) => setStatusRemarks(e.target.value)} placeholder="Required remarks or explanation for this status change..." className="w-full rounded-lg border border-slate-300 p-2 text-sm" />
+            )}
+          </div>
         </Card>}
         <Card title="Follow-ups"><FollowUpPanel followUps={followUps} canManage={canWorkLead && !lead.isArchived} onCreate={async (values) => { if (!(await runAction(() => leadApi.createFollowUp(id, values)))) throw new Error('Follow-up could not be scheduled'); }} onComplete={(followUpId) => void runAction(() => leadApi.completeFollowUp(followUpId))} /></Card>
         <Card title="Internal notes">

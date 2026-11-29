@@ -6,8 +6,13 @@ export async function requireAuth(req, res, next) {
   if (scheme !== 'Bearer' || !token) return res.status(401).json({ error: { code: 'AUTH_REQUIRED', message: 'Authentication required' } });
   try {
     const claims = verifyAccessToken(token);
-    const user = await User.findOne({ _id: claims.sub, active: true }).select('name email role active');
+    const user = await User.findOne({ _id: claims.sub, active: true }).select('name email phone role active tokenVersion requirePasswordChange lastLoginAt');
     if (!user) return res.status(401).json({ error: { code: 'SESSION_INVALID', message: 'Session is no longer valid' } });
+    const userTokenVersion = user.tokenVersion || 0;
+    const tokenVersion = claims.v || 0;
+    if (tokenVersion !== userTokenVersion) {
+      return res.status(401).json({ error: { code: 'SESSION_REVOKED', message: 'Session has been invalidated' } });
+    }
     req.user = user;
     next();
   } catch {

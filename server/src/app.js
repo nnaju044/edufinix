@@ -6,6 +6,9 @@ import authRoutes from './routes/authRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import importRoutes from './routes/importRoutes.js';
+import workspaceRoutes from './routes/workspaceRoutes.js';
+import analyticsRoutes from './routes/analyticsRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 import { errorHandler, notFound } from './middleware/errors.js';
 
 export function createApp(config) {
@@ -20,6 +23,9 @@ export function createApp(config) {
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1', userRoutes);
   app.use('/api/v1', importRoutes);
+  app.use('/api/v1', workspaceRoutes);
+  app.use('/api/v1', analyticsRoutes);
+  app.use('/api/v1', reportRoutes);
   app.use('/api/v1', leadRoutes);
   app.use(notFound);
   app.use(errorHandler);

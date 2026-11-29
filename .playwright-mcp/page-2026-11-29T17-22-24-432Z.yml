@@ -1,0 +1,40 @@
+- main [ref=f3e3]:
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - img "EduFinix Academy" [ref=f3e8]
+        - generic [ref=f3e9]:
+          - paragraph [ref=f3e10]: Staff Workspace
+          - paragraph [ref=f3e11]: Hello, Najeeb
+      - generic [ref=f3e12]:
+        - button "Refresh" [ref=f3e13] [cursor=pointer]
+        - button "Sign out" [ref=f3e16] [cursor=pointer]
+    - generic [ref=f3e17]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f3e18]:
+    - generic [ref=f3e19]:
+      - button "Today's Summary" [ref=f3e20] [cursor=pointer]
+      - button "Overdue Follow-ups" [active] [ref=f3e22] [cursor=pointer]
+      - button "Due Today" [ref=f3e24] [cursor=pointer]
+      - button "Upcoming" [ref=f3e26] [cursor=pointer]
+      - button "Office Visits" [ref=f3e28] [cursor=pointer]
+      - button "Awaiting Advance" [ref=f3e30] [cursor=pointer]
+      - button "Needs Attention" [ref=f3e139] [cursor=pointer]
+      - button "Recently Updated 1" [ref=f3e35] [cursor=pointer]:
+        - generic [ref=f3e36]: Recently Updated
+        - generic [ref=f3e37]: "1"
+    - generic [ref=f3e80]:
+      - searchbox "Search name, phone, or ID in this section..." [ref=f3e81]
+      - combobox [ref=f3e82]:
+        - option "All Statuses" [selected]
+        - option "New"
+        - option "Assigned"
+        - option "Contacted"
+        - option "Interested"
+        - option "Visit Interested"
+        - option "Follow Scheduled"
+        - option "Not Reached"
+        - option "Not Interested"
+        - option "Closed"
+    - generic [ref=f3e140]:
+      - paragraph [ref=f3e142]: ⚠️ Overdue follow-ups scheduled before today's date boundary.
+      - generic [ref=f3e143]: 🎉 Excellent! You have no overdue follow-ups.

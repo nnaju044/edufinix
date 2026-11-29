@@ -1,0 +1,59 @@
+- main [ref=f5e25]:
+  - generic [ref=f5e26]:
+    - generic [ref=f5e27]:
+      - generic [ref=f5e28]:
+        - img "EduFinix Academy" [ref=f5e30]
+        - generic [ref=f5e31]:
+          - paragraph [ref=f5e32]: Staff Workspace
+          - paragraph [ref=f5e33]: Hello, Najeeb
+      - generic [ref=f5e34]:
+        - button "Refresh" [ref=f5e35] [cursor=pointer]
+        - button "Sign out" [ref=f5e38] [cursor=pointer]
+    - generic [ref=f5e39]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f5e40]:
+    - generic [ref=f5e41]:
+      - button "Today's Summary" [ref=f5e42] [cursor=pointer]
+      - button "Overdue Follow-ups" [ref=f5e44] [cursor=pointer]
+      - button "Due Today" [ref=f5e46] [cursor=pointer]
+      - button "Upcoming" [ref=f5e48] [cursor=pointer]
+      - button "Office Visits 1" [ref=f5e50] [cursor=pointer]:
+        - generic [ref=f5e51]: Office Visits
+        - generic [ref=f5e52]: "1"
+      - button "Awaiting Advance 1" [active] [ref=f5e53] [cursor=pointer]:
+        - generic [ref=f5e54]: Awaiting Advance
+        - generic [ref=f5e55]: "1"
+      - button "Needs Attention" [ref=f5e56] [cursor=pointer]
+      - button "Recently Updated 1" [ref=f5e58] [cursor=pointer]:
+        - generic [ref=f5e59]: Recently Updated
+        - generic [ref=f5e60]: "1"
+    - generic [ref=f5e103]:
+      - searchbox "Search name, phone, or ID in this section..." [ref=f5e104]
+      - combobox [ref=f5e105]:
+        - option "All Statuses" [selected]
+        - option "New"
+        - option "Assigned"
+        - option "Contacted"
+        - option "Interested"
+        - option "Visit Interested"
+        - option "Follow Scheduled"
+        - option "Not Reached"
+        - option "Not Interested"
+        - option "Closed"
+    - generic [ref=f5e106]:
+      - generic [ref=f5e107]:
+        - text: 💰 High-intent leads marked as
+        - strong [ref=f5e108]: Interested
+        - text: or
+        - strong [ref=f5e109]: Visit Interested
+        - text: . Record an advance payment when the client confirms enrollment to formally close the lead.
+      - generic [ref=f5e111]:
+        - generic [ref=f5e112]:
+          - generic [ref=f5e113]:
+            - heading "najeeb lkd" [level=4] [ref=f5e114]
+            - paragraph [ref=f5e115]: "+919074597300"
+            - paragraph [ref=f5e116]: EFX-2611-75A0D5EC · demo
+          - generic [ref=f5e117]: Visit Interested
+        - generic [ref=f5e118]:
+          - link "Call" [ref=f5e119] [cursor=pointer]:
+            - /url: tel:%2B919074597300
+          - button "Record Advance" [ref=f5e120] [cursor=pointer]

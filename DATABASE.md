@@ -52,8 +52,10 @@ Commit processes rows independently. Each row's Lead, immutable LeadEvents and `
 - `leads`: unique `leadId`; compound `{ assignedTo: 1, status: 1, isArchived: 1, createdAt: -1 }` for salesperson queues; `{ status: 1, isArchived: 1, createdAt: -1 }` for admin filtering; non-unique `normalizedPhone` lookup; optional source filters after profiling.
 - `leads`: non-unique `phoneSuffix` lookup for possible duplicate warnings (keep consistent with normalized phone on all create/update paths).
 - `leadEvents`: `{ leadId: 1, timestamp: -1 }` for timeline; `{ actorId: 1, eventType: 1, timestamp: -1 }` for personal activity.
+- `leadEvents`: `{ eventType: 1, 'newValue.assignedTo': 1, timestamp: -1 }` for recent assignment queues scoped by current assignee.
+- `leadEvents`: `{ eventType: 1, timestamp: -1 }` for period status-event analytics; `{ leadId: 1, eventType: 1, timestamp: -1 }` for resolving the latest assignment event at a historical status-event time.
 - `leadNotes`: `{ leadId: 1, createdAt: -1 }`.
-- `followUps`: `{ assignedTo: 1, status: 1, scheduledAt: 1 }` for due queues; `{ leadId: 1, status: 1, scheduledAt: 1 }` for lead history.
+- `followUps`: `{ assignedTo: 1, status: 1, scheduledAt: 1 }` for due queues; `{ assignedTo: 1, status: 1, completedAt: 1 }` for daily completion counts; `{ leadId: 1, status: 1, scheduledAt: 1 }` for lead history.
 - `importBatches`: `{ createdBy: 1, uploadedAt: -1 }` for history. `importRows`: unique `{ batchId: 1, rowNumber: 1 }`, `{ batchId: 1, commitStatus: 1, rowNumber: 1 }`, and TTL on finalized row `expiresAt` values for 30-day staging/report retention.
 
 Do not add every suggested index blindly: indexes increase write and storage cost. Confirm with explain plans and expected report filters.
@@ -66,4 +68,4 @@ Define retention/deletion for lead personal data, import staging, source files, 
 
 ## Metric integrity
 
-Dashboard metrics must distinguish current-state snapshots from event counts over a time range. Use `leadEvents` for assignment/status activity and ownership intervals, not the lead's current `assignedTo` alone. Record UTC event time and apply one documented reporting timezone at query/display time. Define conversion cohorts and attribution when a lead changes salesperson. For scale, aggregation pipelines and optional daily summary snapshots may be introduced after baseline query profiling; summaries must be rebuildable from events.
+Dashboard metrics must distinguish current-state snapshots from event counts over a time range. Use `leadEvents` for assignment/status activity and ownership intervals, not the lead's current `assignedTo` alone. The analytics service resolves owner-at-event from the latest assignment/reassignment event for the same lead at or before each status event. Historical attribution is unavailable for records without assignment events. Record UTC event time and apply one documented reporting timezone at query/display time. For scale, aggregation pipelines and optional daily summary snapshots may be introduced after baseline query profiling; summaries must be rebuildable from events.

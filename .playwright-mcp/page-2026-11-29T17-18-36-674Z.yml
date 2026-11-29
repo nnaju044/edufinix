@@ -1,0 +1,51 @@
+- generic [ref=e24]:
+  - complementary [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e29]:
+            - img "EduFinix Academy" [ref=e31]
+            - generic [ref=e32]: Admin Control
+          - button "Collapse sidebar" [ref=e33] [cursor=pointer]
+        - navigation [ref=e36]:
+          - link "Analytics & Overview" [ref=e37] [cursor=pointer]:
+            - /url: /dashboard
+          - link "All Leads" [ref=e41] [cursor=pointer]:
+            - /url: /leads
+          - link "Import Leads" [ref=e45] [cursor=pointer]:
+            - /url: /imports/leads
+          - link "Staff Management" [ref=e49] [cursor=pointer]:
+            - /url: /staff
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]: C
+          - generic [ref=e56]:
+            - paragraph [ref=e57]: CRM Administrator
+            - paragraph [ref=e58]: admin
+        - button "Sign out" [ref=e59] [cursor=pointer]
+  - generic [ref=e63]:
+    - banner [ref=e64]:
+      - generic [ref=e65]: Admin Portal
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - heading "Management Analytics" [level=1] [ref=e71]
+          - paragraph [ref=e72]: Select a period
+        - button "Refresh Analytics" [ref=e74] [cursor=pointer]
+      - generic [ref=e78]:
+        - generic [ref=e79]:
+          - text: Date range
+          - combobox "Date range" [ref=e80]:
+            - option "Today"
+            - option "Last 7 days" [selected]
+            - option "Last 30 days"
+            - option "Custom"
+        - generic [ref=e81]:
+          - text: No-activity window
+          - combobox "No-activity window" [ref=e82]:
+            - option "7 days" [selected]
+            - option "14 days"
+            - option "30 days"
+        - button "Loading…" [disabled] [ref=e83]
+        - paragraph [ref=e84]: Period dates and follow-up day buckets use Asia/Kolkata. No-activity uses a rolling window ending now.
+      - generic [ref=e85]: Loading analytics…

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#1a214d"/>
+  <!-- Polished EduFinix crest mark -->
+  <g transform="translate(64, 64) scale(0.75)">
+    <!-- Right sweeping crest -->
+    <path d="M 240 40 C 330 40, 420 120, 420 230 C 420 330, 330 440, 210 470 C 270 420, 340 340, 340 240 C 340 160, 280 90, 210 70 Z" fill="#ffffff" opacity="0.95"/>
+    <!-- Left dynamic ascending bar/wing -->
+    <path d="M 90 280 C 130 180, 210 100, 310 70 C 250 110, 180 190, 150 280 C 130 340, 150 390, 190 430 C 120 400, 70 340, 90 280 Z" fill="#0d9488"/>
+    <!-- Central energetic graduation curve -->
+    <path d="M 170 380 C 240 330, 320 260, 360 160 C 330 230, 260 300, 180 340 Z" fill="#38bdf8"/>
+  </g>
+</svg>

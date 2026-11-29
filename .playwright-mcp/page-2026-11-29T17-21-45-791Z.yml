@@ -1,0 +1,93 @@
+- main [ref=f3e3]:
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - img "EduFinix Academy" [ref=f3e8]
+        - generic [ref=f3e9]:
+          - paragraph [ref=f3e10]: Staff Workspace
+          - paragraph [ref=f3e11]: Hello, Najeeb
+      - generic [ref=f3e12]:
+        - button "Refresh" [ref=f3e13] [cursor=pointer]
+        - button "Sign out" [ref=f3e16] [cursor=pointer]
+    - generic [ref=f3e17]: Sunday, 29 November 2026 (India Time)
+  - generic [ref=f3e18]:
+    - generic [ref=f3e19]:
+      - button "Today's Summary" [ref=f3e20] [cursor=pointer]
+      - button "Overdue Follow-ups" [ref=f3e22] [cursor=pointer]
+      - button "Due Today" [ref=f3e24] [cursor=pointer]
+      - button "Upcoming" [ref=f3e26] [cursor=pointer]
+      - button "Office Visits" [ref=f3e28] [cursor=pointer]
+      - button "Awaiting Advance" [ref=f3e30] [cursor=pointer]
+      - button "Needs Attention 1" [ref=f3e32] [cursor=pointer]:
+        - generic [ref=f3e33]: Needs Attention
+        - generic [ref=f3e34]: "1"
+      - button "Recently Updated 1" [ref=f3e35] [cursor=pointer]:
+        - generic [ref=f3e36]: Recently Updated
+        - generic [ref=f3e37]: "1"
+    - generic [ref=f3e80]:
+      - searchbox "Search name, phone, or ID in this section..." [ref=f3e81]
+      - combobox [ref=f3e82]:
+        - option "All Statuses" [selected]
+        - option "New"
+        - option "Assigned"
+        - option "Contacted"
+        - option "Interested"
+        - option "Visit Interested"
+        - option "Follow Scheduled"
+        - option "Not Reached"
+        - option "Not Interested"
+        - option "Closed"
+    - article [ref=f3e85]:
+      - generic [ref=f3e86]:
+        - generic [ref=f3e87]:
+          - generic [ref=f3e88]: Uncontacted Lead
+          - heading "najeeb lkd" [level=3] [ref=f3e89]
+          - paragraph [ref=f3e90]:
+            - generic [ref=f3e91]: EFX-2611-75A0D5EC
+            - generic [ref=f3e92]: •
+            - generic [ref=f3e93]: "Source:"
+        - generic [ref=f3e94]: Assigned
+      - generic [ref=f3e96]:
+        - generic [ref=f3e97]: "Phone:"
+        - generic [ref=f3e98]: "+919074597300"
+      - generic [ref=f3e99]:
+        - link "📞 Call" [ref=f3e100] [cursor=pointer]:
+          - /url: tel:%2B919074597300
+          - generic [ref=f3e101]: 📞
+          - generic [ref=f3e102]: Call
+        - button "✏️ Status" [active] [ref=f3e103] [cursor=pointer]:
+          - generic [ref=f3e104]: ✏️
+          - generic [ref=f3e105]: Status
+        - button "📅 Follow-up" [ref=f3e106] [cursor=pointer]:
+          - generic [ref=f3e107]: 📅
+          - generic [ref=f3e108]: Follow-up
+        - button "💰 Advance" [ref=f3e109] [cursor=pointer]:
+          - generic [ref=f3e110]: 💰
+          - generic [ref=f3e111]: Advance
+      - generic [ref=f3e112]:
+        - button "+ Plan Office Visit" [ref=f3e113] [cursor=pointer]
+        - generic [ref=f3e114]: •
+        - button "+ Log Call Attempt" [ref=f3e115] [cursor=pointer]
+      - generic [ref=f3e117]:
+        - generic [ref=f3e118]:
+          - generic [ref=f3e119]:
+            - 'heading "Update Lead: najeeb lkd" [level=4] [ref=f3e120]'
+            - paragraph [ref=f3e121]: "+919074597300"
+          - button "✕" [ref=f3e122] [cursor=pointer]
+        - generic [ref=f3e123]:
+          - generic [ref=f3e124]:
+            - generic [ref=f3e125]: Select Lead Outcome / Status
+            - generic [ref=f3e126]:
+              - button "Not Reached" [ref=f3e127] [cursor=pointer]
+              - button "Follow Up" [ref=f3e128] [cursor=pointer]
+              - button "Not Interested" [ref=f3e129] [cursor=pointer]
+              - button "Visit Interested" [ref=f3e130] [cursor=pointer]
+              - button "Interested" [ref=f3e131] [cursor=pointer]
+              - button "Contacted" [ref=f3e132] [cursor=pointer]
+          - generic [ref=f3e133]:
+            - generic [ref=f3e134]: Feedback / Remarks (optional)
+            - textbox "Feedback / Remarks (optional)..." [ref=f3e135]
+            - text: Feedback is saved as a separate status-history entry with your user ID and timestamp.
+          - generic [ref=f3e136]:
+            - button "Cancel" [ref=f3e137] [cursor=pointer]
+            - button "Save & Confirm" [ref=f3e138] [cursor=pointer]

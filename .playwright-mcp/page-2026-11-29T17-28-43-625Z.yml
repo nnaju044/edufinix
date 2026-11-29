@@ -1,0 +1,199 @@
+- generic [ref=f7e3]:
+  - complementary [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e6]:
+        - generic [ref=f7e7]:
+          - generic [ref=f7e8]:
+            - img "EduFinix Academy" [ref=f7e10]
+            - generic [ref=f7e11]: Admin Control
+          - button "Collapse sidebar" [ref=f7e12] [cursor=pointer]
+        - navigation [ref=f7e15]:
+          - link "Analytics & Overview" [ref=f7e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "All Leads" [ref=f7e20] [cursor=pointer]:
+            - /url: /leads
+          - link "Import Leads" [ref=f7e24] [cursor=pointer]:
+            - /url: /imports/leads
+          - link "Staff Management" [ref=f7e28] [cursor=pointer]:
+            - /url: /staff
+      - generic [ref=f7e32]:
+        - generic [ref=f7e33]:
+          - generic [ref=f7e34]: C
+          - generic [ref=f7e35]:
+            - paragraph [ref=f7e36]: CRM Administrator
+            - paragraph [ref=f7e37]: admin
+        - button "Sign out" [ref=f7e38] [cursor=pointer]
+  - generic [ref=f7e42]:
+    - banner [ref=f7e43]:
+      - generic [ref=f7e44]: Admin Portal
+    - generic [ref=f7e47]:
+      - generic [ref=f7e48]:
+        - generic [ref=f7e49]:
+          - heading "Management Analytics" [level=1] [ref=f7e50]
+          - paragraph [ref=f7e51]: 2026-11-23 to 2026-11-29 · Asia/Kolkata
+        - button "Refresh Analytics" [ref=f7e53] [cursor=pointer]
+      - generic [ref=f7e57]:
+        - generic [ref=f7e58]:
+          - text: Date range
+          - combobox "Date range" [ref=f7e59]:
+            - option "Today"
+            - option "Last 7 days" [selected]
+            - option "Last 30 days"
+            - option "Custom"
+        - generic [ref=f7e60]:
+          - text: No-activity window
+          - combobox "No-activity window" [ref=f7e61]:
+            - option "7 days" [selected]
+            - option "14 days"
+            - option "30 days"
+        - button "Apply filters" [ref=f7e62] [cursor=pointer]
+        - paragraph [ref=f7e63]: Period dates and follow-up day buckets use Asia/Kolkata. No-activity uses a rolling window ending now.
+      - generic [ref=f7e64]:
+        - generic [ref=f7e65]:
+          - heading "Lead pipeline overview" [level=2] [ref=f7e66]
+          - paragraph [ref=f7e67]: Current-state counts exclude archived leads. Created leads use the selected period.
+        - generic [ref=f7e68]:
+          - 'link "Open filtered leads: Active leads 1" [ref=f7e69] [cursor=pointer]':
+            - /url: /leads
+            - generic [ref=f7e70]: "Open filtered leads:"
+            - paragraph [ref=f7e71]: Active leads
+            - paragraph [ref=f7e72]: "1"
+          - generic [ref=f7e73]:
+            - paragraph [ref=f7e74]: Created in period
+            - paragraph [ref=f7e75]: "1"
+            - paragraph [ref=f7e76]: 2026-11-23 – 2026-11-29
+          - generic [ref=f7e77]:
+            - paragraph [ref=f7e78]: Assigned
+            - paragraph [ref=f7e79]: "1"
+            - paragraph [ref=f7e80]: Current active leads
+          - generic [ref=f7e81]:
+            - paragraph [ref=f7e82]: Unassigned
+            - paragraph [ref=f7e83]: "0"
+            - paragraph [ref=f7e84]: Current active leads
+          - 'link "Open filtered leads: Converted 1" [ref=f7e85] [cursor=pointer]':
+            - /url: /leads?status=CONVERTED
+            - generic [ref=f7e86]: "Open filtered leads:"
+            - paragraph [ref=f7e87]: Converted
+            - paragraph [ref=f7e88]: "1"
+          - generic [ref=f7e89]:
+            - paragraph [ref=f7e90]: Not interested / invalid
+            - paragraph [ref=f7e91]: "0"
+            - paragraph [ref=f7e92]: 0 not interested · 0 invalid
+        - generic [ref=f7e93]:
+          - heading "Active leads by current status" [level=3] [ref=f7e95]
+          - generic [ref=f7e96]:
+            - link "New 0" [ref=f7e97] [cursor=pointer]:
+              - /url: /leads?status=NEW
+              - generic [ref=f7e98]: New
+              - generic [ref=f7e99]: "0"
+            - link "Assigned 0" [ref=f7e101] [cursor=pointer]:
+              - /url: /leads?status=ASSIGNED
+              - generic [ref=f7e102]: Assigned
+              - generic [ref=f7e103]: "0"
+            - link "Contacted 0" [ref=f7e105] [cursor=pointer]:
+              - /url: /leads?status=CONTACTED
+              - generic [ref=f7e106]: Contacted
+              - generic [ref=f7e107]: "0"
+            - link "Interested 0" [ref=f7e109] [cursor=pointer]:
+              - /url: /leads?status=INTERESTED
+              - generic [ref=f7e110]: Interested
+              - generic [ref=f7e111]: "0"
+            - link "Follow-up scheduled 0" [ref=f7e113] [cursor=pointer]:
+              - /url: /leads?status=FOLLOW_UP_SCHEDULED
+              - generic [ref=f7e114]: Follow-up scheduled
+              - generic [ref=f7e115]: "0"
+            - link "Converted 1" [ref=f7e117] [cursor=pointer]:
+              - /url: /leads?status=CONVERTED
+              - generic [ref=f7e118]: Converted
+              - generic [ref=f7e119]: "1"
+            - link "Not interested 0" [ref=f7e122] [cursor=pointer]:
+              - /url: /leads?status=NOT_INTERESTED
+              - generic [ref=f7e123]: Not interested
+              - generic [ref=f7e124]: "0"
+            - link "No response 0" [ref=f7e126] [cursor=pointer]:
+              - /url: /leads?status=NO_RESPONSE
+              - generic [ref=f7e127]: No response
+              - generic [ref=f7e128]: "0"
+            - link "Invalid number 0" [ref=f7e130] [cursor=pointer]:
+              - /url: /leads?status=INVALID_NUMBER
+              - generic [ref=f7e131]: Invalid number
+              - generic [ref=f7e132]: "0"
+      - generic [ref=f7e134]:
+        - generic [ref=f7e135]:
+          - heading "Lead follow-up health" [level=2] [ref=f7e136]
+          - paragraph [ref=f7e137]: Each card counts distinct active leads using their earliest pending follow-up where applicable. Overdue means scheduled before today’s India-time boundary.
+        - generic [ref=f7e138]:
+          - generic [ref=f7e139]:
+            - paragraph [ref=f7e140]: Leads with overdue follow-up
+            - paragraph [ref=f7e141]: "0"
+          - generic [ref=f7e142]:
+            - paragraph [ref=f7e143]: Leads due today
+            - paragraph [ref=f7e144]: "0"
+          - generic [ref=f7e145]:
+            - paragraph [ref=f7e146]: No scheduled follow-up
+            - paragraph [ref=f7e147]: "1"
+          - generic [ref=f7e148]:
+            - paragraph [ref=f7e149]: No activity in 7 days
+            - paragraph [ref=f7e150]: "0"
+          - generic [ref=f7e151]:
+            - paragraph [ref=f7e152]: Interested · no follow-up
+            - paragraph [ref=f7e153]: "0"
+      - generic [ref=f7e154]:
+        - generic [ref=f7e155]:
+          - heading "Staff Leaderboard & Performance" [level=2] [ref=f7e156]
+          - paragraph [ref=f7e157]: "Click any staff member or metric cell to view filtered leads. Call attempts represent tel: clicks, not answered calls. Contacted and closed metrics deduplicate distinct leads."
+        - table [ref=f7e159]:
+          - rowgroup [ref=f7e160]:
+            - row [ref=f7e161]:
+              - columnheader "Staff Member" [ref=f7e162]
+              - columnheader "Active Assigned" [ref=f7e163]
+              - columnheader "Call Attempts" [ref=f7e164]
+              - columnheader "Contacted Leads" [ref=f7e165]
+              - columnheader "Interested" [ref=f7e166]
+              - columnheader "Visit Interested" [ref=f7e167]
+              - columnheader "Closed Leads" [ref=f7e168]
+              - columnheader "Follow-ups Done" [ref=f7e169]
+              - columnheader "Same-Period Yield" [ref=f7e170]
+          - rowgroup [ref=f7e171]:
+            - row [ref=f7e172]:
+              - rowheader "Najeeb" [ref=f7e173]:
+                - link "Najeeb" [ref=f7e174] [cursor=pointer]:
+                  - /url: /leads?assignedTo=6b09aceefa98dffb28586052
+              - cell [ref=f7e175]:
+                - link "1" [ref=f7e176] [cursor=pointer]:
+                  - /url: /leads?assignedTo=6b09aceefa98dffb28586052
+              - cell "0" [ref=f7e177]
+              - cell "1" [ref=f7e178]
+              - cell [ref=f7e179]:
+                - link "0" [ref=f7e180] [cursor=pointer]:
+                  - /url: /leads?assignedTo=6b09aceefa98dffb28586052&status=INTERESTED
+              - cell [ref=f7e181]:
+                - link "1" [ref=f7e182] [cursor=pointer]:
+                  - /url: /leads?assignedTo=6b09aceefa98dffb28586052&status=VISIT_INTERESTED
+              - cell [ref=f7e183]:
+                - link "1" [ref=f7e184] [cursor=pointer]:
+                  - /url: /leads?assignedTo=6b09aceefa98dffb28586052&status=CONVERTED
+              - cell "0" [ref=f7e185]
+              - cell "100.0%" [ref=f7e186]
+      - generic [ref=f7e187]:
+        - generic [ref=f7e188]:
+          - heading "Pipeline leakage" [level=2] [ref=f7e189]
+          - paragraph [ref=f7e190]: Current-state counts exclude archived leads. Loss outcomes count distinct lead/status transitions recorded during the selected period; archived leads remain included in historical event counts.
+        - generic [ref=f7e191]:
+          - generic [ref=f7e192]:
+            - paragraph [ref=f7e193]: New or assigned · no contact
+            - paragraph [ref=f7e194]: "0"
+          - generic [ref=f7e195]:
+            - paragraph [ref=f7e196]: Contacted · no pending follow-up
+            - paragraph [ref=f7e197]: "0"
+          - generic [ref=f7e198]:
+            - paragraph [ref=f7e199]: Interested · no pending follow-up
+            - paragraph [ref=f7e200]: "0"
+          - generic [ref=f7e201]:
+            - paragraph [ref=f7e202]: Became not interested
+            - paragraph [ref=f7e203]: "0"
+            - paragraph [ref=f7e204]: Distinct leads entering this status during selected period
+          - generic [ref=f7e205]:
+            - paragraph [ref=f7e206]: Became no response
+            - paragraph [ref=f7e207]: "0"
+            - paragraph [ref=f7e208]: Distinct leads entering this status during selected period

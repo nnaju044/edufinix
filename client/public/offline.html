@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>EduFinix CRM — Offline</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+      .card {
+        background-color: #1e293b;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        max-width: 440px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 1rem;
+        margin: 0 auto 1.25rem;
+        background-color: #1a214d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+      }
+      .logo img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+      h1 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #ffffff;
+      }
+      p {
+        font-size: 0.875rem;
+        color: #94a3b8;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+      }
+      .notice {
+        background-color: rgba(13, 148, 136, 0.12);
+        border: 1px solid rgba(13, 148, 136, 0.3);
+        border-radius: 0.75rem;
+        padding: 0.875rem;
+        font-size: 0.75rem;
+        color: #2dd4bf;
+        text-align: left;
+        margin-bottom: 1.5rem;
+        line-height: 1.4;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #0d9488;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background-color: #0f766e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">
+        <img src="/apple-touch-icon.png" alt="EduFinix Logo" />
+      </div>
+      <h1>You're currently offline</h1>
+      <p>
+        The EduFinix CRM workspace requires an active internet connection to securely communicate with the server and sync CRM records.
+      </p>
+      <div class="notice">
+        <strong>Important:</strong> Live lead records, pipeline updates, follow-ups, and payments cannot be processed offline to ensure data security and accuracy.
+      </div>
+      <button class="btn" onclick="window.location.reload()">Check Connection &amp; Retry</button>
+    </div>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-import { login, refreshCookieOptions, revokeRefreshToken, rotateRefreshToken } from '../services/authService.js';
+import { changePassword, login, refreshCookieOptions, revokeRefreshToken, rotateRefreshToken } from '../services/authService.js';
 import { config } from '../config/env.js';
 
 function checkOrigin(req) {
@@ -40,6 +40,35 @@ export async function logoutController(req, res, next) {
   } catch (error) { next(error); }
 }
 
+export async function changePasswordController(req, res, next) {
+  try {
+    checkOrigin(req);
+    const { currentPassword, newPassword } = req.body || {};
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Current password and new password are required' } });
+    }
+    const result = await changePassword({
+      userId: req.user.id || req.user._id,
+      currentPassword,
+      newPassword,
+    });
+    // Revoke current refresh cookie and issue new session/tokens
+    const loginResult = await login({ email: req.user.email, password: newPassword, ip: req.ip, userAgent: req.get('user-agent') });
+    res.cookie('edufinix_refresh', loginResult.refreshToken, refreshCookieOptions(loginResult.refreshExpiresAt));
+    res.json({ user: loginResult.user, accessToken: loginResult.accessToken });
+  } catch (error) { next(error); }
+}
+
 export function currentUserController(req, res) {
-  res.json({ user: { id: req.user.id, name: req.user.name, email: req.user.email, role: req.user.role } });
+  res.json({
+    user: {
+      id: req.user.id,
+      name: req.user.name,
+      email: req.user.email,
+      phone: req.user.phone || null,
+      role: req.user.role,
+      requirePasswordChange: Boolean(req.user.requirePasswordChange),
+      lastLoginAt: req.user.lastLoginAt || null,
+    },
+  });
 }
