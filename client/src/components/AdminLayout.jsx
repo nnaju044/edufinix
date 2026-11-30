@@ -234,7 +234,7 @@ export default function AdminLayout() {
       {/* 3. Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Header with Back button and Mobile Hamburger */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200/90 bg-white px-4 sm:px-6 shadow-xs">
+        <header className="sticky top-0 z-30 flex min-h-14 pt-safe items-center justify-between border-b border-slate-200/90 bg-white px-4 sm:px-6 shadow-xs">
           <div className="flex items-center gap-2">
             {/* Mobile Hamburger Toggle */}
             <button
