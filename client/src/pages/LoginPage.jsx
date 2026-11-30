@@ -53,7 +53,7 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 pl-3.5 pr-11 py-2.5 text-sm focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/20"
+                className="w-full rounded-xl border border-slate-300 pl-3.5 pr-11 py-2.5 text-sm text-[#000000] focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/20"
                 placeholder="••••••••"
               />
               <button
