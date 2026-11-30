@@ -56,7 +56,7 @@ test('Admin provisioning CLI logic validates input, creates only Admin and hashe
   assert.equal(savedUser.role, 'admin');
   assert.equal(savedUser.name, 'Initial Admin');
   assert.equal(savedUser.passwordHash, 'hashed:a-long-enough-test-password');
-  await assert.rejects(() => provisionInitialAdmin({ env: {}, connect: async () => {}, User: FakeUser }), /valid INITIAL_ADMIN/);
+  await assert.rejects(() => provisionInitialAdmin({ env: {}, connect: async () => { }, User: FakeUser }), /valid INITIAL_ADMIN/);
 });
 
 test('JWT access tokens are scoped to the CRM audience and verify with fixed algorithm policy', () => {

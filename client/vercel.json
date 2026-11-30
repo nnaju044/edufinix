@@ -5,6 +5,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://edufinix-api.vercel.app/api/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
