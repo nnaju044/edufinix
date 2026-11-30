@@ -112,7 +112,7 @@ export function refreshCookieOptions(expiresAt) {
   return {
     httpOnly: true,
     secure: config.cookieSecure,
-    sameSite: 'strict',
+    sameSite: config.cookieSecure ? 'none' : 'strict',
     path: '/api/v1/auth',
     expires: expiresAt,
   };

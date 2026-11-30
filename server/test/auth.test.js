@@ -178,7 +178,7 @@ test('auth HTTP flow: login, access, rotation, logout, current user, denial, and
     const cookie = login.cookies.edufinix_refresh;
     assert.equal(cookie.options.httpOnly, true);
     assert.equal(cookie.options.secure, true);
-    assert.equal(cookie.options.sameSite, 'strict');
+    assert.equal(cookie.options.sameSite, 'none');
 
     const current = await invoke(app, { path: '/api/v1/auth/me', headers: { authorization: `Bearer ${login.body.accessToken}` } });
     assert.equal(current.status, 200);
