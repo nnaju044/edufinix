@@ -249,8 +249,8 @@ export default function LeadImportPage() {
             <div
               key={item.id}
               className={`flex items-center gap-1.5 transition ${step === item.id
-                  ? 'text-brand-navy font-extrabold border-b-2 border-brand-teal pb-1'
-                  : 'text-slate-400'
+                ? 'text-brand-navy font-extrabold border-b-2 border-brand-teal pb-1'
+                : 'text-slate-400'
                 }`}
             >
               <span>{item.label}</span>
@@ -624,10 +624,10 @@ export default function LeadImportPage() {
                       <td className="px-3.5 py-3">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${row.rowStatus === 'invalid'
-                              ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                              : row.rowStatus === 'duplicate'
-                                ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                            : row.rowStatus === 'duplicate'
+                              ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                              : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             }`}
                         >
                           {row.rowStatus}
