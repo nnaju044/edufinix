@@ -147,7 +147,7 @@ function recentAssignmentPipeline(userId, recentAssignmentCutoff) {
     { $lookup: { from: LEAD_COLLECTION, localField: '_id', foreignField: '_id', as: 'lead' } },
     { $unwind: '$lead' },
     { $match: { 'lead.assignedTo': userId, 'lead.isArchived': false, 'lead.lastContactedAt': null } },
-    { $sort: { assignedAt: -1 } }, { $limit: 8 },
+    { $sort: { assignedAt: -1 } },
     { $project: { _id: '$lead._id', leadId: '$lead.leadId', name: '$lead.name', phone: '$lead.phone', status: '$lead.status', priority: '$lead.priority', assignedAt: 1 } },
   ];
 }
@@ -170,7 +170,7 @@ function priorityPipelines(userId, inactivityCutoff) {
   return {
     interestedNeedsFollowUp: [
       { $match: { ...leadMatch, status: 'INTERESTED' } }, lookupPendingFollowUps,
-      { $match: { pendingFollowUps: { $size: 0 } } }, { $sort: { updatedAt: -1, _id: 1 } }, { $limit: 8 },
+      { $match: { pendingFollowUps: { $size: 0 } } }, { $sort: { updatedAt: -1, _id: 1 } },
       { $project: projectLead },
     ],
     inactive: [
@@ -186,7 +186,7 @@ function priorityPipelines(userId, inactivityCutoff) {
           as: 'recentActivity',
         }
       },
-      { $match: { recentActivity: { $size: 0 } } }, { $sort: { updatedAt: 1, _id: 1 } }, { $limit: 8 },
+      { $match: { recentActivity: { $size: 0 } } }, { $sort: { updatedAt: 1, _id: 1 } },
       { $project: projectLead },
     ],
     scheduled: [
