@@ -189,3 +189,18 @@ test('import history endpoints reject anonymous users and deny Founder access', 
     assert.equal(response.body.error.code, 'FORBIDDEN');
   } finally { User.findOne = originalFindOne; }
 });
+
+test('normalizes Indian phone numbers with or without +91 and rejects invalid numbers during import validation', () => {
+  assert.equal(validateCandidate({ name: 'Asha', phone: '9876543210' }, 2).candidate.normalizedPhone, '+919876543210');
+  assert.equal(validateCandidate({ name: 'Asha', phone: '919876543210' }, 3).candidate.normalizedPhone, '+919876543210');
+  assert.equal(validateCandidate({ name: 'Asha', phone: '+91 98765-43210' }, 4).candidate.normalizedPhone, '+919876543210');
+  assert.equal(validateCandidate({ name: 'Asha', phone: '(98765) 43210' }, 5).candidate.normalizedPhone, '+919876543210');
+
+  const invalidShort = validateCandidate({ name: 'Asha', phone: '98765432' }, 6);
+  assert.equal(invalidShort.candidate, null);
+  assert.equal(invalidShort.issues[0].code, 'INVALID_PHONE');
+
+  const invalidPrefix = validateCandidate({ name: 'Asha', phone: '1234567890' }, 7);
+  assert.equal(invalidPrefix.candidate, null);
+  assert.equal(invalidPrefix.issues[0].code, 'INVALID_PHONE');
+});

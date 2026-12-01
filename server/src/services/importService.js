@@ -25,11 +25,33 @@ function mapCandidate(values, headers, mapping) {
   const sourceVal = get('source') || 'Spreadsheet Import';
   return { name: get('name'), phone: get('phone'), email: get('email'), source: sourceVal, priority: get('priority').toUpperCase(), customFields };
 }
+function normalizeImportedPhone(input) {
+  if (typeof input !== 'string') return null;
+  const cleaned = input.trim().replace(/[\s\-()]/g, '');
+  if (!cleaned) return null;
+
+  if (cleaned.startsWith('+')) {
+    const digits = cleaned.slice(1);
+    if (digits.startsWith('91')) {
+      return /^91[6-9]\d{9}$/.test(digits) ? `+${digits}` : null;
+    }
+    return normalizePhone(cleaned);
+  }
+
+  if (/^[6-9]\d{9}$/.test(cleaned)) {
+    return `+91${cleaned}`;
+  }
+  if (/^91[6-9]\d{9}$/.test(cleaned)) {
+    return `+${cleaned}`;
+  }
+  return null;
+}
+
 function validateCandidate(candidate, rowNumber) {
   const issues = [];
   const name = nameSource(candidate.name, 160); if (!name) issues.push({ field: 'name', code: 'INVALID_NAME', message: 'Name is required (up to 160 characters)' });
-  const phone = nameSource(candidate.phone, 40); const normalizedPhone = phone ? normalizePhone(phone) : null;
-  if (!normalizedPhone) issues.push({ field: 'phone', code: 'INVALID_PHONE', message: 'Phone must include a country code and contain 8 to 15 digits' });
+  const phone = nameSource(candidate.phone, 40); const normalizedPhone = phone ? normalizeImportedPhone(phone) : null;
+  if (!normalizedPhone) issues.push({ field: 'phone', code: 'INVALID_PHONE', message: 'Enter a valid 10-digit Indian mobile number (with or without +91)' });
   const email = candidate.email ? candidate.email.toLowerCase() : null;
   if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) issues.push({ field: 'email', code: 'INVALID_EMAIL', message: 'Email address is invalid' });
   const source = nameSource(candidate.source, 120) || 'Spreadsheet Import';
