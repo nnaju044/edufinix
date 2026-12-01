@@ -51,7 +51,7 @@ function validateCandidate(candidate, rowNumber) {
   const issues = [];
   const name = nameSource(candidate.name, 160); if (!name) issues.push({ field: 'name', code: 'INVALID_NAME', message: 'Name is required (up to 160 characters)' });
   const phone = nameSource(candidate.phone, 40); const normalizedPhone = phone ? normalizeImportedPhone(phone) : null;
-  if (!normalizedPhone) issues.push({ field: 'phone', code: 'INVALID_PHONE', message: 'Enter a valid 10-digit Indian mobile number (with or without +91)' });
+  if (phone && !normalizedPhone) issues.push({ field: 'phone', code: 'INVALID_PHONE', message: 'Enter a valid 10-digit Indian mobile number (with or without +91)' });
   const email = candidate.email ? candidate.email.toLowerCase() : null;
   if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) issues.push({ field: 'email', code: 'INVALID_EMAIL', message: 'Email address is invalid' });
   const source = nameSource(candidate.source, 120) || 'Spreadsheet Import';
@@ -61,19 +61,19 @@ function validateCandidate(candidate, rowNumber) {
     || /^\s*[=@\-\t\r]/.test(String(candidate.phone || ''))
     || [candidate.name, candidate.phone, candidate.email, candidate.source, ...Object.values(customFields)].includes('[FORMULA NOT ALLOWED]');
   if (formulaLike) issues.push({ field: 'row', code: 'FORMULA_LIKE_VALUE', message: 'Formula-like values are not accepted; review the cell as plain text' });
-  return { rowNumber, candidate: issues.length ? null : { ...candidate, name, phone, normalizedPhone, email, source, priority, phoneSuffix: normalizedPhone.slice(-7) }, issues };
+  return { rowNumber, candidate: issues.length ? null : { ...candidate, name, phone, normalizedPhone, email, source, priority, phoneSuffix: normalizedPhone ? normalizedPhone.slice(-7) : null }, issues };
 }
 function normalizeMapping(headers, mapping = {}) {
   const allowed = ['name', 'phone', 'email', 'source', 'priority'];
   const result = {};
   for (const key of allowed) {
     const value = mapping[key];
-    if (key === 'name' || key === 'phone') {
+    if (key === 'name') {
       if (!headers.includes(value)) bad(400, 'INVALID_MAPPING', `Map ${key} to a column header`);
     } else if (value && !headers.includes(value)) bad(400, 'INVALID_MAPPING', `Mapped ${key} header was not found`);
     if (value) result[key] = value;
   }
-  if (!result.name || !result.phone) bad(400, 'INVALID_MAPPING', 'Name and phone mappings are required');
+  if (!result.name) bad(400, 'INVALID_MAPPING', 'Name mapping is required');
   const fields = mapping.additionalFields || [];
   if (!Array.isArray(fields) || fields.length > 10) bad(400, 'INVALID_MAPPING', 'At most 10 additional fields are supported');
   const usedKeys = new Set();
@@ -121,6 +121,10 @@ function markDuplicates(validated, existing) {
   for (const row of validated) {
     if (!row.candidate) continue;
     const phone = row.candidate.normalizedPhone;
+    if (!phone) {
+      row.rowStatus = 'valid';
+      continue;
+    }
     const same = firstByPhone.get(phone);
     const nearby = firstBySuffix.get(phone.slice(-7));
     const matches = same ? [{ duplicateType: 'exact', source: 'file', rowNumber: same, leadId: null, name: null, phone }] : (nearby && nearby.phone !== phone ? [{ duplicateType: 'possible', source: 'file', rowNumber: nearby.rowNumber, leadId: null, name: nearby.name, phone: nearby.phone }] : (existing.get(phone) || []));

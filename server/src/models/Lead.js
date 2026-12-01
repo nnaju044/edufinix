@@ -9,8 +9,8 @@ export const LEAD_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH', 'URGENT'];
 const leadSchema = new mongoose.Schema({
   leadId: { type: String, required: true, unique: true, immutable: true, trim: true },
   name: { type: String, required: true, trim: true, maxlength: 160 },
-  phone: { type: String, required: true, trim: true, maxlength: 40 },
-  normalizedPhone: { type: String, required: true, trim: true, maxlength: 20 },
+  phone: { type: String, trim: true, maxlength: 40, default: null },
+  normalizedPhone: { type: String, trim: true, maxlength: 20, default: null },
   phoneSuffix: { type: String, trim: true, maxlength: 7, select: false },
   email: { type: String, trim: true, lowercase: true, maxlength: 254, default: null },
   source: { type: String, trim: true, maxlength: 120, default: null },

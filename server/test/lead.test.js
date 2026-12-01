@@ -543,3 +543,29 @@ test('createLead allows email and source to be optional while still validating e
     LeadEvent.create = originalEventCreate;
   }
 });
+
+test('createLead requires only name and allows phone, email, and source to be omitted', async () => {
+  const originalFind = Lead.find;
+  const originalSave = Lead.prototype.save;
+  const originalEventCreate = LeadEvent.create;
+  Lead.find = () => ({ select: () => ({ limit: () => ({ lean: async () => [] }) }) });
+  Lead.prototype.save = async function save() { return this; };
+  LeadEvent.create = async (docs) => docs;
+
+  const admin = { _id: new mongoose.Types.ObjectId(), id: 'admin1', role: 'admin', name: 'Admin' };
+  try {
+    const nameOnly = await createLead(admin, { name: '  Priya Sharma  ' });
+    assert.equal(nameOnly.name, 'Priya Sharma');
+    assert.equal(nameOnly.phone, null);
+    assert.equal(nameOnly.normalizedPhone, null);
+    assert.equal(nameOnly.email, null);
+    assert.equal(nameOnly.source, null);
+
+    await assert.rejects(() => createLead(admin, { name: '   ' }), (err) => err.status === 400);
+    await assert.rejects(() => createLead(admin, {}), (err) => err.status === 400);
+  } finally {
+    Lead.find = originalFind;
+    Lead.prototype.save = originalSave;
+    LeadEvent.create = originalEventCreate;
+  }
+});

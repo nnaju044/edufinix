@@ -530,7 +530,7 @@ export default function LeadImportPage() {
               </button>
               <button
                 type="button"
-                disabled={loading || !mapping.name || !mapping.phone}
+                disabled={loading || !mapping.name}
                 onClick={() => void preview()}
                 className="touch-target rounded-xl bg-brand-navy px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-50"
               >

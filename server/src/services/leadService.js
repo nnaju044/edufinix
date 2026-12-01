@@ -128,16 +128,16 @@ export async function createLead(user, input) {
   assertRole(user, ['admin']);
   const name = validateNameSource(input.name, 'Name', 160);
   const source = input.source && String(input.source).trim() ? validateNameSource(input.source, 'Source', 120) : null;
-  const phone = validateNameSource(input.phone, 'Phone', 40);
-  const normalizedPhone = normalizePhone(phone);
-  if (!normalizedPhone) throw httpError(400, 'INVALID_PHONE', 'Phone must include a country code and contain 8 to 15 digits');
+  const phone = input.phone && String(input.phone).trim() ? validateNameSource(input.phone, 'Phone', 40) : null;
+  const normalizedPhone = phone ? normalizePhone(phone) : null;
+  if (phone && !normalizedPhone) throw httpError(400, 'INVALID_PHONE', 'Phone must include a country code and contain 8 to 15 digits');
   const email = input.email ? String(input.email).trim().toLowerCase() : null;
   validateEmail(email);
   if (input.priority && !LEAD_PRIORITIES.includes(input.priority)) throw httpError(400, 'INVALID_PRIORITY', 'Unknown lead priority');
   if (input.status && input.status !== 'NEW' && input.status !== 'ASSIGNED') throw httpError(400, 'INVALID_STATUS', 'New leads must start as NEW or ASSIGNED');
   if (input.assignedTo && !objectId(input.assignedTo)) throw httpError(400, 'INVALID_ASSIGNEE', 'Assignee ID is invalid');
   if (input.status === 'ASSIGNED' && !input.assignedTo) throw httpError(400, 'ASSIGNEE_REQUIRED', 'Assign the lead before creating it with ASSIGNED status');
-  const duplicates = await phoneDuplicates(normalizedPhone);
+  const duplicates = normalizedPhone ? await phoneDuplicates(normalizedPhone) : [];
   if (duplicates.length && input.confirmDuplicate !== true) {
     throw httpError(409, 'DUPLICATE_LEAD', 'This phone matches existing leads. Review the matches and explicitly confirm if this is a separate lead.', { duplicates });
   }
@@ -145,7 +145,7 @@ export async function createLead(user, input) {
     const assignee = input.assignedTo ? await activeSalesperson(input.assignedTo, session) : null;
     const lead = new Lead({
       leadId: createLeadId(), name, phone, normalizedPhone, email, source,
-      phoneSuffix: normalizedPhone.slice(-7),
+      phoneSuffix: normalizedPhone ? normalizedPhone.slice(-7) : null,
       status: assignee ? 'ASSIGNED' : 'NEW', priority: input.priority || 'MEDIUM',
       assignedTo: assignee?._id || null, assignedBy: assignee ? actorId(user) : null,
       createdBy: actorId(user), isArchived: false,

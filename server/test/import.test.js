@@ -51,7 +51,7 @@ test('validates required/optional mappings, custom field keys and assignment str
   const simpleMapping = normalizeMapping(['Name', 'Phone'], { name: 'Name', phone: 'Phone' });
   assert.equal(simpleMapping.name, 'Name');
   assert.equal(simpleMapping.phone, 'Phone');
-  assert.throws(() => normalizeMapping(['Name', 'Phone'], { name: 'Name', phone: 'MissingPhone' }), /Map phone to a column/);
+  assert.throws(() => normalizeMapping(['Name', 'Phone'], { name: 'Name', phone: 'MissingPhone' }), /Mapped phone header was not found/);
   assert.throws(() => normalizeMapping(['Name', 'Phone', 'Source'], { name: 'Name', phone: 'Phone', source: 'Source', additionalFields: [{ key: '$bad', header: 'Name' }] }), /safe keys/);
   assert.throws(() => normalizeMapping(['Name', 'Phone', 'Source'], { name: 'Name', phone: 'Phone', source: 'Source', additionalFields: [{ key: 'name', header: 'Source' }] }), /safe keys/);
   assert.deepEqual(validateAssignment({ type: 'unassigned', userIds: [] }), { type: 'unassigned', userIds: [] });
@@ -105,8 +105,8 @@ test('stages row validation and duplicate outcomes, and denies non-admin staging
     const result = await stageImport(admin, file('leads.csv', data, 'text/csv'), { mapping: { name: 'Name', phone: 'Phone', source: 'Source' }, assignmentStrategy: { type: 'unassigned', userIds: [] } });
     assert.equal(result.batch.status, 'PREVIEW');
     assert.equal(result.batch.totalRows, 3);
-    assert.equal(result.batch.validRows, 2);
-    assert.equal(result.batch.invalidRows, 1);
+    assert.equal(result.batch.validRows, 3);
+    assert.equal(result.batch.invalidRows, 0);
     assert.equal(result.batch.duplicateRows, 1);
     assert.equal(result.rows.items.find((row) => row.rowNumber === 2).duplicateMatches[0].leadId, 'EFX-2026-EXISTING');
     await assert.rejects(() => stageImport({ role: 'founder' }, file('leads.csv', data, 'text/csv'), { mapping: { name: 'Name', phone: 'Phone', source: 'Source' } }), (error) => error.status === 403);
@@ -203,4 +203,26 @@ test('normalizes Indian phone numbers with or without +91 and rejects invalid nu
   const invalidPrefix = validateCandidate({ name: 'Asha', phone: '1234567890' }, 7);
   assert.equal(invalidPrefix.candidate, null);
   assert.equal(invalidPrefix.issues[0].code, 'INVALID_PHONE');
+});
+
+test('import validation and duplicate detection allow name-only rows and optional phone column', () => {
+  const mapping = normalizeMapping(['Full Name'], { name: 'Full Name' });
+  assert.equal(mapping.name, 'Full Name');
+  assert.equal(mapping.phone, undefined);
+
+  const row1 = validateCandidate({ name: '  Kiran  ', phone: '', email: '', source: '' }, 2);
+  assert.equal(row1.issues.length, 0);
+  assert.equal(row1.candidate.name, 'Kiran');
+  assert.equal(row1.candidate.normalizedPhone, null);
+
+  const row2 = validateCandidate({ name: 'Meera', phone: '', email: '', source: '' }, 3);
+  assert.equal(row2.issues.length, 0);
+
+  const marked = markDuplicates([row1, row2], new Map());
+  assert.equal(marked[0].rowStatus, 'valid');
+  assert.equal(marked[1].rowStatus, 'valid');
+
+  const missingName = validateCandidate({ name: '   ', phone: '9876543210' }, 4);
+  assert.equal(missingName.candidate, null);
+  assert.equal(missingName.issues[0].code, 'INVALID_NAME');
 });
