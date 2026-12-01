@@ -130,8 +130,8 @@ export default function SalespersonWorkspacePage() {
   return (
     <main className="min-h-screen bg-slate-50 pb-28 md:pb-14">
       {/* Top Mobile/Desktop Brand Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-brand-navy text-white shadow-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 pt-safe border-b border-slate-200/80 bg-brand-navy text-white shadow-md">
+        <div className="mx-auto flex flex-wrap max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <BrandLogo className="h-9 w-auto" variant="light" />
             <div className="hidden sm:block border-l border-white/20 pl-3">

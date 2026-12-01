@@ -19,6 +19,20 @@ body {
   color: #0f172a;
 }
 
+@layer base {
+  input,
+  textarea,
+  select,
+  option {
+    color: #000000;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+  }
+}
+
 /* Touch-friendly target minimum of 44px */
 .touch-target {
   min-height: 44px;
