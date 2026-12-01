@@ -13,7 +13,7 @@ const leadSchema = new mongoose.Schema({
   normalizedPhone: { type: String, required: true, trim: true, maxlength: 20 },
   phoneSuffix: { type: String, trim: true, maxlength: 7, select: false },
   email: { type: String, trim: true, lowercase: true, maxlength: 254, default: null },
-  source: { type: String, required: true, trim: true, maxlength: 120 },
+  source: { type: String, trim: true, maxlength: 120, default: null },
   status: { type: String, enum: LEAD_STATUSES, default: 'NEW', required: true },
   priority: { type: String, enum: LEAD_PRIORITIES, default: 'MEDIUM', required: true },
   assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },

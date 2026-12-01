@@ -509,3 +509,37 @@ test('advance payment and lead closure: required amount/date, duplicate guard, c
   assert.equal(paymentList.items.length, 1);
   assert.equal(paymentList.items[0].amount, 15000);
 });
+
+test('createLead allows email and source to be optional while still validating email format when provided', async () => {
+  const originalFind = Lead.find;
+  const originalSave = Lead.prototype.save;
+  const originalEventCreate = LeadEvent.create;
+  Lead.find = () => ({ select: () => ({ limit: () => ({ lean: async () => [] }) }) });
+  Lead.prototype.save = async function save() { return this; };
+  LeadEvent.create = async (docs) => docs;
+
+  const admin = { _id: new mongoose.Types.ObjectId(), id: 'admin1', role: 'admin', name: 'Admin' };
+  try {
+    const bothOmitted = await createLead(admin, { name: 'Riya', phone: '+91 9876543210' });
+    assert.equal(bothOmitted.email, null);
+    assert.equal(bothOmitted.source, null);
+    assert.ok(bothOmitted.leadId.startsWith('EFX-'));
+
+    const emailOmitted = await createLead(admin, { name: 'Riya', phone: '+91 9876543210', source: 'Walk-in' });
+    assert.equal(emailOmitted.email, null);
+    assert.equal(emailOmitted.source, 'Walk-in');
+
+    const sourceOmitted = await createLead(admin, { name: 'Riya', phone: '+91 9876543210', email: 'riya@example.com' });
+    assert.equal(sourceOmitted.email, 'riya@example.com');
+    assert.equal(sourceOmitted.source, null);
+
+    await assert.rejects(
+      () => createLead(admin, { name: 'Riya', phone: '+91 9876543210', email: 'not-an-email' }),
+      (err) => err.code === 'INVALID_EMAIL',
+    );
+  } finally {
+    Lead.find = originalFind;
+    Lead.prototype.save = originalSave;
+    LeadEvent.create = originalEventCreate;
+  }
+});

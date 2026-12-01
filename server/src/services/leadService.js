@@ -127,7 +127,7 @@ export async function getLead(user, id) {
 export async function createLead(user, input) {
   assertRole(user, ['admin']);
   const name = validateNameSource(input.name, 'Name', 160);
-  const source = validateNameSource(input.source, 'Source', 120);
+  const source = input.source && String(input.source).trim() ? validateNameSource(input.source, 'Source', 120) : null;
   const phone = validateNameSource(input.phone, 'Phone', 40);
   const normalizedPhone = normalizePhone(phone);
   if (!normalizedPhone) throw httpError(400, 'INVALID_PHONE', 'Phone must include a country code and contain 8 to 15 digits');
