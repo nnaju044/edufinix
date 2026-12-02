@@ -15,15 +15,20 @@ api.interceptors.request.use((request) => {
 });
 
 let refreshPromise = null;
+export function refreshSession() {
+  refreshPromise ||= api.post('/auth/refresh').then(({ data }) => {
+    setAccessToken(data.accessToken);
+    return data;
+  }).finally(() => { refreshPromise = null; });
+  return refreshPromise;
+}
+
 api.interceptors.response.use((response) => response, async (error) => {
   const request = error.config;
   if (error.response?.status !== 401 || !request || request._retried || request.url?.includes('/auth/')) throw error;
   request._retried = true;
-  refreshPromise ||= api.post('/auth/refresh').then(({ data }) => {
-    setAccessToken(data.accessToken);
-    return data.accessToken;
-  }).finally(() => { refreshPromise = null; });
-  request.headers.Authorization = `Bearer ${await refreshPromise}`;
+  const data = await refreshSession();
+  request.headers.Authorization = `Bearer ${data.accessToken}`;
   return api(request);
 });
 

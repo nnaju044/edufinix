@@ -91,6 +91,12 @@ export async function listLeads(user, query) {
     // Founder/Admin may include archived leads in the result set.
   } else if (user.role !== 'salesperson' && query.archived === 'true') filter.isArchived = true;
   else filter.isArchived = false;
+  if (query.workflow === 'assigned') {
+    filter.statusUpdatedAt = null;
+    if (!query.status) filter.status = { $in: ['NEW', 'ASSIGNED'] };
+  } else if (query.workflow === 'updated') {
+    filter.$and = [...(filter.$and || []), { $or: [{ statusUpdatedAt: { $ne: null } }, { status: { $nin: ['NEW', 'ASSIGNED'] } }] }];
+  }
   if (query.status) {
     if (!LEAD_STATUSES.includes(query.status)) throw httpError(400, 'INVALID_STATUS', 'Unknown lead status');
     filter.status = query.status;
@@ -352,6 +358,7 @@ export async function changeLeadStatus(user, id, status, description) {
     }
     const previous = lead.status;
     lead.status = status;
+    lead.statusUpdatedAt = new Date();
     if (['CONTACTED', 'INTERESTED', 'VISIT_INTERESTED', 'NO_RESPONSE'].includes(status)) {
       lead.lastContactedAt = new Date();
     }

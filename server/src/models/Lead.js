@@ -20,6 +20,7 @@ const leadSchema = new mongoose.Schema({
   assignedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   lastContactedAt: { type: Date, default: null },
+  statusUpdatedAt: { type: Date, default: null, index: true },
   nextFollowUpAt: { type: Date, default: null },
   customFields: { type: Map, of: String, default: {} },
   isArchived: { type: Boolean, default: false, index: true },

@@ -25,6 +25,52 @@ export default function SalespersonWorkspacePage() {
   // Selected lead for advance payment modal
   const [payingLead, setPayingLead] = useState(null);
 
+  // Two-panel lead status workflow state (Assigned Leads vs Updated Leads)
+  const [assignedPanel, setAssignedPanel] = useState({ items: [], total: 0, page: 1, pages: 1, loading: false, loadingMore: false, error: '' });
+  const [updatedPanel, setUpdatedPanel] = useState({ items: [], total: 0, page: 1, pages: 1, loading: false, loadingMore: false, error: '' });
+  const [actionFeedback, setActionFeedback] = useState(null);
+
+  const loadWorkflowPanel = useCallback(async (workflow, { page = 1, append = false } = {}) => {
+    const setPanel = workflow === 'assigned' ? setAssignedPanel : setUpdatedPanel;
+    setPanel((prev) => ({
+      ...prev,
+      loading: !append,
+      loadingMore: append,
+      error: '',
+    }));
+    try {
+      const res = await leadApi.list({
+        workflow,
+        page,
+        limit: 25,
+        q: searchQuery.trim() || undefined,
+        status: statusFilter !== 'all' ? statusFilter : undefined,
+      });
+      const incoming = res.items || [];
+      setPanel((prev) => {
+        const merged = append
+          ? [...prev.items, ...incoming.filter((item) => !prev.items.some((existing) => existing._id === item._id))]
+          : incoming;
+        return {
+          items: merged,
+          total: res.pagination?.total ?? merged.length,
+          page: res.pagination?.page ?? page,
+          pages: res.pagination?.pages ?? 1,
+          loading: false,
+          loadingMore: false,
+          error: '',
+        };
+      });
+    } catch (err) {
+      setPanel((prev) => ({
+        ...prev,
+        loading: false,
+        loadingMore: false,
+        error: err.response?.data?.error?.message || 'Could not load leads.',
+      }));
+    }
+  }, [searchQuery, statusFilter]);
+
   const load = useCallback(async ({ quiet = false } = {}) => {
     if (!quiet) setLoading(true);
     setError('');
@@ -52,7 +98,9 @@ export default function SalespersonWorkspacePage() {
 
   useEffect(() => {
     void load();
-  }, [load]);
+    void loadWorkflowPanel('assigned', { page: 1, append: false });
+    void loadWorkflowPanel('updated', { page: 1, append: false });
+  }, [load, loadWorkflowPanel]);
 
   const action = useCallback(async (work) => {
     setError('');
@@ -213,6 +261,8 @@ export default function SalespersonWorkspacePage() {
             <div className="flex overflow-x-auto border-b border-slate-200 text-xs font-bold no-scrollbar space-x-1 pb-px -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth overscroll-x-contain">
               {[
                 { id: 'summary', label: "Today's Summary", badge: null },
+                { id: 'assignedLeads', label: 'Assigned Leads', badge: assignedPanel.total, color: 'text-indigo-700 bg-indigo-50' },
+                { id: 'updatedLeads', label: 'Updated Leads', badge: updatedPanel.total, color: 'text-emerald-700 bg-emerald-50' },
                 { id: 'overdue', label: 'Overdue Follow-ups', badge: data.followUps.totals.overdue || 0, color: 'text-rose-600 bg-rose-50' },
                 { id: 'dueToday', label: 'Due Today', badge: data.followUps.totals.dueToday || 0, color: 'text-blue-600 bg-blue-50' },
                 { id: 'upcoming', label: 'Upcoming', badge: data.followUps.totals.upcoming || 0 },
@@ -601,6 +651,154 @@ export default function SalespersonWorkspacePage() {
                 ) : (
                   <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
                     No recently updated leads found.
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* PANEL A: Assigned Leads (Unprocessed) */}
+            {activeSection === 'assignedLeads' && (
+              <section className="space-y-4">
+                {actionFeedback && (
+                  <div role="status" className={`rounded-xl px-4 py-2.5 text-xs font-semibold border ${actionFeedback.type === 'success' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}`}>
+                    {actionFeedback.message}
+                  </div>
+                )}
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span>Showing {assignedPanel.items.length} of {assignedPanel.total} assigned unprocessed leads</span>
+                </div>
+                {assignedPanel.error && (
+                  <div role="alert" className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700 border border-rose-200">
+                    {assignedPanel.error}
+                  </div>
+                )}
+                {assignedPanel.loading ? (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Loading assigned leads…</div>
+                ) : assignedPanel.items.length ? (
+                  <>
+                    <div className="grid gap-3.5 md:grid-cols-2">
+                      {assignedPanel.items.map((lead) => (
+                        <WorkspaceLeadCard
+                          key={lead._id}
+                          lead={lead}
+                          title="Assigned Lead"
+                          onStatusUpdate={async (id, nextStatus) => {
+                            setActionFeedback(null);
+                            try {
+                              const res = await leadApi.updateStatus(id, nextStatus);
+                              const updatedLead = res.lead || { ...lead, status: nextStatus, statusUpdatedAt: new Date().toISOString() };
+                              setAssignedPanel((prev) => ({
+                                ...prev,
+                                items: prev.items.filter((item) => item._id !== id),
+                                total: Math.max(0, prev.total - 1),
+                              }));
+                              setUpdatedPanel((prev) => {
+                                const exists = prev.items.some((item) => item._id === id);
+                                const nextItems = exists
+                                  ? prev.items.map((item) => (item._id === id ? updatedLead : item))
+                                  : [updatedLead, ...prev.items];
+                                return {
+                                  ...prev,
+                                  items: nextItems,
+                                  total: exists ? prev.total : prev.total + 1,
+                                };
+                              });
+                              setActionFeedback({ type: 'success', message: `Updated ${updatedLead.name} to ${nextStatus} and moved to Updated Leads.` });
+                              void load({ quiet: true });
+                            } catch (err) {
+                              setActionFeedback({ type: 'error', message: err.response?.data?.error?.message || 'Could not update lead status.' });
+                              throw err;
+                            }
+                          }}
+                          onLogCallAttempt={logCallAttempt}
+                          onScheduleFollowUp={scheduleFollowUp}
+                        />
+                      ))}
+                    </div>
+                    {assignedPanel.page < assignedPanel.pages && (
+                      <div className="text-center pt-2">
+                        <button
+                          type="button"
+                          disabled={assignedPanel.loadingMore}
+                          onClick={() => void loadWorkflowPanel('assigned', { page: assignedPanel.page + 1, append: true })}
+                          className="touch-target rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          {assignedPanel.loadingMore ? 'Loading more…' : 'Load more assigned leads'}
+                        </button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
+                    All assigned leads have been updated!
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* PANEL B: Updated Leads (Processed) */}
+            {activeSection === 'updatedLeads' && (
+              <section className="space-y-4">
+                {actionFeedback && (
+                  <div role="status" className={`rounded-xl px-4 py-2.5 text-xs font-semibold border ${actionFeedback.type === 'success' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}`}>
+                    {actionFeedback.message}
+                  </div>
+                )}
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span>Showing {updatedPanel.items.length} of {updatedPanel.total} updated leads</span>
+                </div>
+                {updatedPanel.error && (
+                  <div role="alert" className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700 border border-rose-200">
+                    {updatedPanel.error}
+                  </div>
+                )}
+                {updatedPanel.loading ? (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Loading updated leads…</div>
+                ) : updatedPanel.items.length ? (
+                  <>
+                    <div className="grid gap-3.5 md:grid-cols-2">
+                      {updatedPanel.items.map((lead) => (
+                        <WorkspaceLeadCard
+                          key={lead._id}
+                          lead={lead}
+                          title={`Updated · ${new Date(lead.statusUpdatedAt || lead.updatedAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}`}
+                          onStatusUpdate={async (id, nextStatus) => {
+                            setActionFeedback(null);
+                            try {
+                              const res = await leadApi.updateStatus(id, nextStatus);
+                              const updatedLead = res.lead || { ...lead, status: nextStatus, statusUpdatedAt: new Date().toISOString() };
+                              setUpdatedPanel((prev) => ({
+                                ...prev,
+                                items: prev.items.map((item) => (item._id === id ? updatedLead : item)),
+                              }));
+                              setActionFeedback({ type: 'success', message: `Saved status ${nextStatus} for ${updatedLead.name}.` });
+                              void load({ quiet: true });
+                            } catch (err) {
+                              setActionFeedback({ type: 'error', message: err.response?.data?.error?.message || 'Could not update lead status.' });
+                              throw err;
+                            }
+                          }}
+                          onLogCallAttempt={logCallAttempt}
+                          onScheduleFollowUp={scheduleFollowUp}
+                        />
+                      ))}
+                    </div>
+                    {updatedPanel.page < updatedPanel.pages && (
+                      <div className="text-center pt-2">
+                        <button
+                          type="button"
+                          disabled={updatedPanel.loadingMore}
+                          onClick={() => void loadWorkflowPanel('updated', { page: updatedPanel.page + 1, append: true })}
+                          className="touch-target rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        >
+                          {updatedPanel.loadingMore ? 'Loading more…' : 'Load more updated leads'}
+                        </button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
+                    No updated leads yet.
                   </div>
                 )}
               </section>
