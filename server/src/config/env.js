@@ -35,7 +35,7 @@ export function loadConfig(env = process.env) {
     accessSecret: env.JWT_ACCESS_SECRET,
     refreshSecret: env.JWT_REFRESH_SECRET,
     accessExpiresIn: env.JWT_ACCESS_EXPIRES_IN || '15m',
-    refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN || '7d',
+    refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN || '48h',
     refreshCookieName: 'edufinix_refresh',
     cookieSecure: (env.NODE_ENV || 'development') === 'production',
     testMongoUri: env.TEST_MONGODB_URI?.trim() || null,

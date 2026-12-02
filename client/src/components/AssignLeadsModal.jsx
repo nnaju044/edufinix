@@ -18,6 +18,11 @@ export default function AssignLeadsModal({ staff, onClose, onSuccess }) {
   const [leadsMap, setLeadsMap] = useState(new Map());
   const [searchResults, setSearchResults] = useState([]);
   const [staffMap, setStaffMap] = useState(new Map());
+  const [poolPage, setPoolPage] = useState(1);
+  const [poolHasMore, setPoolHasMore] = useState(false);
+  const [searchPage, setSearchPage] = useState(1);
+  const [searchHasMore, setSearchHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   // Set of selected lead IDs (_id strings)
   const [selectedIds, setSelectedIds] = useState(new Set());
@@ -84,6 +89,8 @@ export default function AssignLeadsModal({ staff, onClose, onSuccess }) {
         }
 
         setLeadsMap(lMap);
+        setPoolPage(unassignedLeadsRes.pagination?.page || 1);
+        setPoolHasMore((unassignedLeadsRes.pagination?.page || 1) < (unassignedLeadsRes.pagination?.pages || 1));
         setInitialStaffLeadIds(new Set(initialIds));
         setSelectedIds(new Set(initialIds));
       } catch (err) {
@@ -112,7 +119,7 @@ export default function AssignLeadsModal({ staff, onClose, onSuccess }) {
     const timer = setTimeout(async () => {
       setSearching(true);
       try {
-        const res = await leadApi.list({ q: search.trim(), archived: 'false', limit: 30 });
+        const res = await leadApi.list({ q: search.trim(), archived: 'false', page: 1, limit: 30 });
         const eligible = (res.items || []).filter(
           (l) => !l.isArchived && !TERMINAL_STATUSES.has(l.status)
         );
@@ -124,6 +131,8 @@ export default function AssignLeadsModal({ staff, onClose, onSuccess }) {
           return next;
         });
         setSearchResults(eligible);
+        setSearchPage(res.pagination?.page || 1);
+        setSearchHasMore((res.pagination?.page || 1) < (res.pagination?.pages || 1));
       } catch (err) {
         // Log/display non-fatal search failure
         setNotification(err.response?.data?.error?.message || 'Search failed');
@@ -379,192 +388,240 @@ export default function AssignLeadsModal({ staff, onClose, onSuccess }) {
                           className={`flex items-start gap-3 px-3.5 py-2.5 cursor-pointer transition select-none hover:bg-slate-50 ${isChecked ? 'bg-teal-50/40' : ''
                             }`}
                         >
-                                <input
-                                  type="checkbox"
-                                  checked={isChecked}
-                                  onChange={() => handleSelectLead(lead)}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className={`mt-0.5 h-4 w-4 shrink-0 rounded cursor-pointer ${isAssignedOther
-                                    ? 'accent-rose-600'
-                                    : 'accent-brand-navy'
-                                    }`}
-                                />
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => handleSelectLead(lead)}
+                            onClick={(e) => e.stopPropagation()}
+                            className={`mt-0.5 h-4 w-4 shrink-0 rounded cursor-pointer ${isAssignedOther
+                              ? 'accent-rose-600'
+                              : 'accent-brand-navy'
+                              }`}
+                          />
 
-                                <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                  <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                                      <span className="text-xs font-bold text-slate-900 break-words">{lead.name}</span>
-                                      <span className="font-mono text-[11px] text-slate-400 break-all">({lead.leadId})</span>
-                                    </div>
-                                    <div className="text-[11px] font-mono text-slate-500 break-all mt-0.5">{lead.phone}</div>
-                                  </div>
-
-                                  <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
-                                    <LeadStatusBadge status={lead.status} />
-                                    {isAssignedThis ? (
-                                      <span className="text-[10px] font-bold text-brand-navy bg-cyan-100/70 px-2 py-0.5 rounded-full whitespace-nowrap">
-                                        Currently assigned
-                                      </span>
-                                    ) : isAssignedOther ? (
-                                      <span className="text-[10px] font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-200 whitespace-nowrap">
-                                        Assigned to {assigneeName}
-                                      </span>
-                                    ) : (
-                                      <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap">
-                                        Unassigned
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
+                          <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                                <span className="text-xs font-bold text-slate-900 break-words">{lead.name}</span>
+                                <span className="font-mono text-[11px] text-slate-400 break-all">({lead.leadId})</span>
                               </div>
-                              );
-                    })}
+                              <div className="text-[11px] font-mono text-slate-500 break-all mt-0.5">{lead.phone}</div>
                             </div>
-                )}
+
+                            <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
+                              <LeadStatusBadge status={lead.status} />
+                              {isAssignedThis ? (
+                                <span className="text-[10px] font-bold text-brand-navy bg-cyan-100/70 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                  Currently assigned
+                                </span>
+                              ) : isAssignedOther ? (
+                                <span className="text-[10px] font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-200 whitespace-nowrap">
+                                  Assigned to {assigneeName}
+                                </span>
+                              ) : (
+                                <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap">
+                                  Unassigned
+                                </span>
+                              )}
+                            </div>
                           </div>
-            )}
                         </div>
-
-          {/* Selected Leads Section (Chips & Counter) */ }
-                      <div className="space-y-2 pt-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                            Selected Leads ({selectedIds.size})
-                          </span>
-                          {selectedIds.size > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => setSelectedIds(new Set())}
-                              className="text-xs text-rose-600 hover:underline font-semibold"
-                            >
-                              Clear all
-                            </button>
-                          )}
-                        </div>
-
-                        {selectedIds.size === 0 ? (
-                          <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center text-xs text-slate-500">
-                            No leads selected for {staff.name}. Use the dropdown above to search and select leads.
-                          </div>
-                        ) : (
-                          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-2 rounded-xl border border-slate-200 bg-slate-50/30">
-                            {selectedLeads.map((lead) => {
-                              const leadId = String(lead._id);
-                              const isInitial = initialStaffLeadIds.has(leadId);
-                              const isOther = getLeadCategory(lead) === 'assigned_to_other';
-
-                              return (
-                                <div
-                                  key={leadId}
-                                  className={`inline-flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs border shadow-2xs transition ${isOther
-                                    ? 'bg-rose-50 border-rose-200 text-rose-900'
-                                    : isInitial
-                                      ? 'bg-white border-slate-200 text-slate-800'
-                                      : 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                                    }`}
-                                >
-                                  <div className="flex flex-col">
-                                    <span className="font-bold leading-tight">{lead.name}</span>
-                                    <span className="text-[10px] text-slate-500 font-mono leading-tight">{lead.phone}</span>
-                                  </div>
-
-                                  {isOther && (
-                                    <span className="text-[9px] bg-rose-200 text-rose-800 px-1 py-0.2 rounded font-bold">
-                                      Reassigned
-                                    </span>
-                                  )}
-
-                                  {!isInitial && !isOther && (
-                                    <span className="text-[9px] bg-emerald-200 text-emerald-800 px-1 py-0.2 rounded font-bold">
-                                      New
-                                    </span>
-                                  )}
-
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRemoveLead(leadId)}
-                                    className="touch-target ml-1 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
-                                    title="Remove from staff member"
-                                    aria-label={`Remove ${lead.name}`}
-                                  >
-                                    ✕
-                                  </button>
-                                </div>
+                      );
+                    })}
+                    {(search.trim() ? searchHasMore : poolHasMore) && (
+                      <div className="px-3.5 py-2 text-center">
+                        <button
+                          type="button"
+                          disabled={loadingMore}
+                          onClick={async (e) => {
+                            e.stopPropagation();
+                            setLoadingMore(true);
+                            try {
+                              const isSearching = Boolean(search.trim());
+                              const nextPage = (isSearching ? searchPage : poolPage) + 1;
+                              const res = await leadApi.list({
+                                ...(isSearching ? { q: search.trim(), limit: 30 } : { limit: 50 }),
+                                archived: 'false',
+                                page: nextPage,
+                              });
+                              const eligible = (res.items || []).filter(
+                                (l) => !l.isArchived && !TERMINAL_STATUSES.has(l.status)
                               );
-                            })}
-                          </div>
-                        )}
+                              setLeadsMap((prev) => {
+                                const next = new Map(prev);
+                                for (const l of eligible) next.set(String(l._id), l);
+                                return next;
+                              });
+                              const hasMore = (res.pagination?.page || nextPage) < (res.pagination?.pages || 1);
+                              if (isSearching) {
+                                setSearchResults((prev) => {
+                                  const seen = new Set(prev.map((l) => String(l._id)));
+                                  return [...prev, ...eligible.filter((l) => !seen.has(String(l._id)))];
+                                });
+                                setSearchPage(nextPage);
+                                setSearchHasMore(hasMore);
+                              } else {
+                                setPoolPage(nextPage);
+                                setPoolHasMore(hasMore);
+                              }
+                            } catch (err) {
+                              setNotification(err.response?.data?.error?.message || 'Could not load more leads');
+                            } finally {
+                              setLoadingMore(false);
+                            }
+                          }}
+                          className="text-xs font-semibold text-brand-navy hover:underline disabled:opacity-50"
+                        >
+                          {loadingMore ? 'Loading more…' : 'Load more leads'}
+                        </button>
                       </div>
-        </div>
-
-        {/* Modal Footer */}
-                <div className="flex items-center justify-between border-t border-slate-200 px-6 py-4 bg-slate-50/50">
-                  <div className="text-xs text-slate-600 font-medium">
-                    <span className="font-bold text-slate-900">{selectedIds.size}</span> lead(s) will be assigned to {staff.name}
+                    )}
                   </div>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled={saving}
-                      onClick={onClose}
-                      className="touch-target rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      disabled={saving || loading}
-                      onClick={() => void handleSave()}
-                      className="touch-target rounded-xl bg-brand-navy px-5 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-50 transition"
-                    >
-                      {saving ? 'Saving Assignments…' : 'Save Assignments'}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-      {/* Confirmation Dialog for Reassignment */}
-            {pendingReassignLead && (
-              <div className="fixed inset-0 z-60 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
-                <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600 font-bold">
-                      ⚠️
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      Confirm Lead Reassignment
-                    </h3>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    This lead is currently assigned to{' '}
-                    <strong className="text-slate-900">{getAssigneeName(pendingReassignLead)}</strong>.
-                    Do you want to reassign it to{' '}
-                    <strong className="text-brand-navy">{staff.name}</strong>?
-                  </p>
-                  <div className="rounded-xl bg-slate-50 p-3 border border-slate-200 text-xs">
-                    <div className="font-bold text-slate-900">{pendingReassignLead.name}</div>
-                    <div className="text-slate-500 font-mono">{pendingReassignLead.phone}</div>
-                    <div className="text-[11px] text-slate-400 mt-1">Lead ID: {pendingReassignLead.leadId}</div>
-                  </div>
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setPendingReassignLead(null)}
-                      className="touch-target rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      onClick={confirmReassignment}
-                      className="touch-target rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 shadow-sm"
-                    >
-                      Confirm Reassignment
-                    </button>
-                  </div>
-                </div>
+                )}
               </div>
             )}
           </div>
-          );
+
+          {/* Selected Leads Section (Chips & Counter) */}
+          <div className="space-y-2 pt-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Selected Leads ({selectedIds.size})
+              </span>
+              {selectedIds.size > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedIds(new Set())}
+                  className="text-xs text-rose-600 hover:underline font-semibold"
+                >
+                  Clear all
+                </button>
+              )}
+            </div>
+
+            {selectedIds.size === 0 ? (
+              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center text-xs text-slate-500">
+                No leads selected for {staff.name}. Use the dropdown above to search and select leads.
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-2 rounded-xl border border-slate-200 bg-slate-50/30">
+                {selectedLeads.map((lead) => {
+                  const leadId = String(lead._id);
+                  const isInitial = initialStaffLeadIds.has(leadId);
+                  const isOther = getLeadCategory(lead) === 'assigned_to_other';
+
+                  return (
+                    <div
+                      key={leadId}
+                      className={`inline-flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs border shadow-2xs transition ${isOther
+                        ? 'bg-rose-50 border-rose-200 text-rose-900'
+                        : isInitial
+                          ? 'bg-white border-slate-200 text-slate-800'
+                          : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                        }`}
+                    >
+                      <div className="flex flex-col">
+                        <span className="font-bold leading-tight">{lead.name}</span>
+                        <span className="text-[10px] text-slate-500 font-mono leading-tight">{lead.phone}</span>
+                      </div>
+
+                      {isOther && (
+                        <span className="text-[9px] bg-rose-200 text-rose-800 px-1 py-0.2 rounded font-bold">
+                          Reassigned
+                        </span>
+                      )}
+
+                      {!isInitial && !isOther && (
+                        <span className="text-[9px] bg-emerald-200 text-emerald-800 px-1 py-0.2 rounded font-bold">
+                          New
+                        </span>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveLead(leadId)}
+                        className="touch-target ml-1 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                        title="Remove from staff member"
+                        aria-label={`Remove ${lead.name}`}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Modal Footer */}
+        <div className="flex items-center justify-between border-t border-slate-200 px-6 py-4 bg-slate-50/50">
+          <div className="text-xs text-slate-600 font-medium">
+            <span className="font-bold text-slate-900">{selectedIds.size}</span> lead(s) will be assigned to {staff.name}
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={onClose}
+              className="touch-target rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={saving || loading}
+              onClick={() => void handleSave()}
+              className="touch-target rounded-xl bg-brand-navy px-5 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-50 transition"
+            >
+              {saving ? 'Saving Assignments…' : 'Save Assignments'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Confirmation Dialog for Reassignment */}
+      {pendingReassignLead && (
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600 font-bold">
+                ⚠️
+              </div>
+              <h3 className="text-base font-bold text-slate-900">
+                Confirm Lead Reassignment
+              </h3>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              This lead is currently assigned to{' '}
+              <strong className="text-slate-900">{getAssigneeName(pendingReassignLead)}</strong>.
+              Do you want to reassign it to{' '}
+              <strong className="text-brand-navy">{staff.name}</strong>?
+            </p>
+            <div className="rounded-xl bg-slate-50 p-3 border border-slate-200 text-xs">
+              <div className="font-bold text-slate-900">{pendingReassignLead.name}</div>
+              <div className="text-slate-500 font-mono">{pendingReassignLead.phone}</div>
+              <div className="text-[11px] text-slate-400 mt-1">Lead ID: {pendingReassignLead.leadId}</div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setPendingReassignLead(null)}
+                className="touch-target rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmReassignment}
+                className="touch-target rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 shadow-sm"
+              >
+                Confirm Reassignment
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }

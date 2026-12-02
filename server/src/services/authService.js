@@ -23,7 +23,7 @@ export async function login({ email, password, ip, userAgent }) {
   const session = await AuthSession.create({
     user: user._id,
     refreshTokenHash: 'pending',
-    expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000),
     createdIp: ip,
     userAgent: userAgent?.slice(0, 500),
   });
@@ -109,11 +109,13 @@ export async function revokeRefreshToken(token) {
 }
 
 export function refreshCookieOptions(expiresAt) {
+  const isClearing = expiresAt instanceof Date && expiresAt.getTime() <= Date.now();
   return {
     httpOnly: true,
     secure: config.cookieSecure,
     sameSite: config.cookieSecure ? 'none' : 'strict',
     path: '/api/v1/auth',
     expires: expiresAt,
+    ...(isClearing ? {} : { maxAge: 48 * 60 * 60 * 1000 }),
   };
 }

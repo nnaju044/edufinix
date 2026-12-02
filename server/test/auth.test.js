@@ -179,6 +179,7 @@ test('auth HTTP flow: login, access, rotation, logout, current user, denial, and
     assert.equal(cookie.options.httpOnly, true);
     assert.equal(cookie.options.secure, true);
     assert.equal(cookie.options.sameSite, 'none');
+    assert.equal(cookie.options.maxAge, 48 * 60 * 60 * 1000);
 
     const current = await invoke(app, { path: '/api/v1/auth/me', headers: { authorization: `Bearer ${login.body.accessToken}` } });
     assert.equal(current.status, 200);
