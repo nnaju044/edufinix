@@ -38,6 +38,7 @@ export function loadConfig(env = process.env) {
     refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN || '48h',
     refreshCookieName: 'edufinix_refresh',
     cookieSecure: (env.NODE_ENV || 'development') === 'production',
+    landingIntegrationSecret: env.LANDING_INTEGRATION_SECRET?.trim() || null,
     testMongoUri: env.TEST_MONGODB_URI?.trim() || null,
   };
 }

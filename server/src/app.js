@@ -9,6 +9,7 @@ import importRoutes from './routes/importRoutes.js';
 import workspaceRoutes from './routes/workspaceRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
+import integrationRoutes from './routes/integrationRoutes.js';
 import { errorHandler, notFound } from './middleware/errors.js';
 
 export function createApp(config) {
@@ -26,6 +27,7 @@ export function createApp(config) {
   app.use('/api/v1', workspaceRoutes);
   app.use('/api/v1', analyticsRoutes);
   app.use('/api/v1', reportRoutes);
+  app.use('/api/v1', integrationRoutes);
   app.use('/api/v1', leadRoutes);
   app.use(notFound);
   app.use(errorHandler);
